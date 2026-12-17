@@ -299,9 +299,153 @@ mark[role="button"].hide{color:transparent;-webkit-text-fill-color:transparent;t
 .concept p.example{color:#496157;font-size:max(16px,calc(var(--size) - 1px));margin-top:4px}
 .concept p:not(.example){text-wrap:balance}.concept p mark{overflow-wrap:anywhere}.concept p mark+mark{white-space:nowrap}
 @media(max-width:550px){h1 .stem{display:block}.concept h3 span{margin-right:.55em}.concept h3{font-size:max(16px,calc(var(--size) - 1px))}#answer .concept{grid-template-columns:1.45em 1fr}}
+#replayTour{display:inline-flex;align-items:center;color:var(--green);gap:6px;font-size:14px;min-height:44px;padding:5px 0;margin:6px 0 -8px}
+#replayTour svg{width:16px;height:16px}
+#replayTour:hover{background:none;text-decoration:underline;text-underline-offset:4px}
+#tour{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;padding:0;border:0;margin:0;overflow:hidden;color:var(--ink);background:transparent;--top-gap:max(12px,env(safe-area-inset-top));--base-gap:max(14px,env(safe-area-inset-bottom))}
+#tour::backdrop{background:#112f2ab0;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:tourFade .25s ease}
+#tour[open]{display:grid;place-items:center;padding:var(--top-gap) 12px var(--base-gap)}
+#tour[data-step="3"]{padding-bottom:calc(var(--base-gap) + 118px)}
+#tourCard{position:relative;width:min(440px,100%);min-width:0;max-height:100%;display:flex;flex-direction:column;background:#fcfdf8;border-radius:24px;box-shadow:0 24px 88px #06281b52;overflow:hidden;animation:tourIn .45s var(--curve)}
+#tour[open]{grid-template: minmax(0,1fr) / minmax(0,1fr)}
+#tourScroll{overflow:auto;min-height:0;overscroll-behavior:contain;padding:0 26px 6px;scrollbar-width:thin}
+.tourBar,.tourActions,.tourBrand,#tourNext,.tourSteps{display:flex;align-items:center}
+.tourBar,.tourActions{flex:none;justify-content:space-between;padding:9px 25px}
+.tourBrand{gap:8px;font-size:15px;color:var(--green);font-weight:650}
+.tourBrand svg{width:21px;height:21px}
+#tourSkip,#tourBack{min-width:44px;min-height:44px;color:#51685f;font-size:14px}
+#tourSkip{margin-right:-10px}
+.tourArt{background:#e8f0e6;overflow:hidden;border-radius:15px;display:grid;place-items:center}
+.tourArt svg{width:100%;height:clamp(95px,19dvh,155px);display:block;stroke:none}
+#tourTitle{margin:19px 0 9px;font:700 26px/1.36 var(--serif);text-wrap:balance}
+#tourCopy{font-size:16px;line-height:1.78;margin:0;color:#3b554b}
+#tourDemo{font-size:13px;font-weight:550;color:#466657;margin-top:14px;border:1px solid #dbe5d8;padding:10px 10px 11px;background:white;border-radius:13px;text-align:center}
+#tourDemo div{font-size:17px;color:var(--ink);font-weight:550;line-height:2.25;white-space:nowrap}
+#tourBlank{position:relative;color:var(--ink);background:#ffefae;padding:0 9px;border-radius:6px;font-weight:650;line-height:1.8;box-shadow:inset 0 -2px #ebc759;touch-action:manipulation}
+#tourBlank:after{content:'';position:absolute;inset:-7px 0}
+#tourBlank[aria-expanded=false]{color:transparent}
+#tourBlank[aria-expanded=false]:before{content:'?';position:absolute;inset:0;color:#796016;font-weight:650}
+#tourIssue{margin-top:7px;display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;text-decoration:none}
+#tourIssue svg{width:16px;height:16px}
+#tourIssue:hover{text-decoration:underline}
+.tourActions{gap:8px;padding-block:14px 20px}
+.tourSteps{gap:6px;margin-right:auto}
+.tourSteps i{background:#cedbd0;width:7px;height:7px;border-radius:5px;transition:width .25s}
+.tourSteps i.now{background:var(--green);width:23px}
+#tourBack{margin-left:-10px;padding-inline:8px}
+#tourNext{min-height:45px;border-radius:13px;gap:14px;color:white;background:var(--green);font-weight:600;padding:9px 18px}
+#tourNext:hover{background:#0c4438}
+#tourNext svg{width:18px;height:18px}
+#tour:not([data-step="1"]) :is(.tourBook,#tourDemo),#tour[data-step="1"] #tourBack,#tour:not([data-step="2"]) :is(.tourPlane,#tourIssue),#tour:not([data-step="3"]) :is(.tourGold,#tourPointer){display:none}
+#tour[data-step="3"] #tourSkip{visibility:hidden}
+#tourPointer{width:100%;height:100%;pointer-events:none;position:absolute;inset:0;stroke:#ffe194;stroke-width:3.4;fill:none;overflow:visible;filter:drop-shadow(0 2px 3px #16301a44)}
+#tourLine{stroke-dasharray:1;animation:tourTrace .7s .05s ease-in-out backwards}
+#tourTip{animation:tourFade .16s .7s backwards}
+#tour .starLink{position:absolute;display:flex;margin:0;border:0;gap:6px;border-radius:14px;background:#fff8db;color:#224b3f;font-size:14px;font-weight:650;padding:0 10px;min-height:44px;box-shadow:0 3px 12px #15332435;animation:tourPulse 1.2s .7s ease-out}
+#tour .starLink svg:first-child{fill:#ffcf50;width:19px;height:19px}
+#tour .starLink:focus-visible{outline:3px solid white;outline-offset:4px}
+body.touring #catalog{transition:none!important}
+body.touring #shade{opacity:0}
+.tourBook,.tourFly,.tourTwist,.tourPen,.twinkles{transform-box:fill-box;transform-origin:center}
+.tourBook{animation:tourIn .57s var(--curve)}
+.hilite{stroke-dasharray:1;animation:tourTrace .6s .36s ease both}
+.tourPen{animation:tourPen .84s .15s var(--curve) backwards}
+.tourFly{animation:tourFly .8s var(--curve)}
+.tourTwist{animation:tourTwist .76s var(--curve)}
+.twinkles{animation:tourTwist .65s .26s var(--curve) backwards}
+@keyframes tourFade{from{opacity:0}}
+@keyframes tourIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes tourFly{from{opacity:0;transform:translate(-114px,42px) rotate(18deg)}65%{transform:translate(6px,-3px) rotate(-4deg)}}
+@keyframes tourPen{from{opacity:0;transform:translate(-77px,-37px) rotate(-8deg)}48%{opacity:1;transform:translate(-40px,-20px)}}
+@keyframes tourTwist{0%{transform:scale(.3) rotate(-32deg);opacity:0}68%{transform:scale(1.1) rotate(6deg)}}
+@keyframes tourTrace{from{stroke-dashoffset:1}}
+@keyframes tourPulse{0%{box-shadow:0 0 0 0 #ffe092b8}100%{box-shadow:0 0 0 18px #ffe09200}}
+@media(max-width:470px){.tourBar,.tourActions,#tourScroll{padding-inline:20px}#tourTitle{font-size:23px}.tourArt svg{height:clamp(98px,17dvh,140px)}#tourDemo div{font-size:clamp(14px,4.3vw,17px)}}
+@media(max-width:358px){#tourDemo div{font-size:13px}#tourDemo{padding-inline:4px}#tourTitle{font-size:21px}#tourCopy{font-size:15px}#tourBlank{padding:0 5px}}
+@media(max-height:660px){.tourBar,.tourActions{padding-block:5px 8px}.tourArt svg{height:86px}#tourTitle{margin-top:11px}#tourDemo{margin-top:9px;padding-block:5px}#tourCopy{line-height:1.6}}
+@media(max-height:510px){.tourArt{display:none}#tour[data-step="3"]{padding-bottom:94px}#tourTitle{margin:0 0 6px;font-size:20px}#tourCopy{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#tour::backdrop{animation:none}}
+body.still #tour::backdrop{animation:none}
+#tourLine{animation-delay:.2s}
+#tourTip{animation-delay:.84s}
+#tour .starLink{animation-delay:.84s}
+#tourNext:focus-visible{outline:2px solid #9abaae;outline-offset:2px}
+#tour:has(#tourNext[autofocus]) #tourNext:focus:not(:focus-visible){outline:0}
+#tourCopy{text-wrap:pretty}
+#tourIssue{gap:6px}
+#tourDemo{line-height:1.5}
+#tourScroll:focus{outline:none}
+#tour .tourSteps{min-width:49px}
 </style>
 <header><div class="row"><span class="logo"><svg viewBox="0 0 24 24"><path d="M2 4Q8 3 12 6Q16 3 22 4V20Q17 18 12 21Q6 18 2 20ZM12 6V21M5 9L9 10M5 13L9 14M16 9L19 8"/></svg></span><strong>习概随身背</strong></div><div class="row"><small id="stats"></small><div class="track"><span id="bar"></span></div><button id="fx" onclick="S.quiet=!S.quiet;motionState();persist()" aria-label="动效开关"><svg viewBox="0 0 24 24"><path d="M10 3Q10 12 1 13Q10 13 10 22Q11 13 19 13Q10 12 10 3ZM19 1V8M15.5 4.5H22.5"/></svg></button></div></header>
-<dialog id="about" aria-labelledby="aboutTitle"><div class="aboutHead"><h2 id="aboutTitle">关于习概随身背</h2><form method="dialog"><button aria-label="关闭介绍" autofocus>×</button></form></div><div class="aboutText"><p>依据任课老师划定的期末重点，对照教材整理，部分内容参考了其他班的复习提纲。</p><p><strong>AFan668</strong> 借助 AI 完成考点编排、练习题编写与交互设计。</p><p>如有疏漏，欢迎指正。</p></div><div class="aboutActions"><a class="giveFeedback" href="https://github.com/AFan668/xigai-study/issues/new" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a><a class="giveStar" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">GitHub Star ↗</a></div></dialog><div id="shade" onclick="drawer(false)"></div><div class="wrap"><aside id="catalog"><div class="navtop"><nav id="tabs"></nav><button class="hideSide" aria-label="收起目录" title="收起目录" onclick="changePanel(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button></div><div id="scopes"></div><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜题目、关键词或页码" id="search" aria-label="搜索"></div><div id="rangePicker"><button id="filter" role="combobox" aria-expanded="false" aria-controls="rangeList" aria-haspopup="listbox"></button><div id="rangeList" role="listbox" aria-label="复习范围" hidden></div></div><div id="list"></div><div class="aboutNav"><button type="button" id="aboutOpen" aria-haspopup="dialog" aria-controls="about" onclick="document.getElementById('about').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>关于与反馈</button><a class="starLink" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给 AFan668 的习概随身背点 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5.2 5 .95 7L12 18l-5.75 3.5.95-7-5.2-5 7-.9Z"/></svg><span>GitHub Star</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></aside><main><div class="tools"><button id="showSide" class="mob" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>目录</button><span id="pos" class="long"></span><div class="row"><button class="round" onclick="font(-1)" aria-label="缩小字号">A−</button><button class="round" onclick="font(1)" aria-label="放大字号">A+</button></div><div class="modes" id="modes"></div></div><div id="quizNav" hidden></div><article><div id="readingLine"></div><div id="reader" tabindex="0" aria-label="题目和答案"><div id="paper"></div></div><div id="message" role="status" hidden></div><footer id="foot"></footer></article><div class="between row tiny" style="padding:14px 5px"><span id="notify">进度保存在本机浏览器</span><span class="long">← → 切题　　1 没掌握　　2 掌握了　　空格看答案</span></div></main></div>
+<dialog id="tour" aria-labelledby="tourTitle" aria-describedby="tourCopy">
+ <div id="tourCard">
+  <div class="tourBar">
+   <span class="tourBrand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4Q8 3 12 6Q16 3 22 4V20Q17 18 12 21Q6 18 2 20ZM12 6V21M5 9L9 10M5 13L9 14M16 9L19 8"/></svg>习概随身背</span>
+   <button type="button" id="tourSkip">跳过</button>
+  </div>
+  <div id="tourScroll">
+   <div class="tourArt" aria-hidden="true">
+    <svg viewBox="0 0 360 150">
+     <defs>
+      <pattern id="tourGrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" stroke="#79a28d" stroke-width=".9" opacity=".24" fill="none"/></pattern>
+      <path id="tourGlint" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z"/>
+     </defs>
+     <rect width="360" height="150" fill="url(#tourGrid)" stroke="none"/>
+     <g stroke="none" fill="#438270" class="twinkles"><use href="#tourGlint" x="54" y="48"/><use href="#tourGlint" x="287" y="86"/><use href="#tourGlint" x="108" y="110" fill="#d3a440"/></g>
+     <g class="tourBook" stroke="#205746" stroke-width="2.1" stroke-linejoin="round">
+      <ellipse cx="181" cy="122" rx="86" ry="7" fill="#163f32" opacity=".1" stroke="none"/>
+      <g transform="rotate(-5 180 76)">
+       <path fill="#24634e" d="M98 39q39-10 82 6 42-16 82-6v78q-40-9-82 6-44-15-82-6Z"/>
+       <path fill="#cfdfc8" d="M103 34q41-9 77 6 37-15 77-6v77q-41-6-77 7-40-13-77-7Z"/>
+       <path fill="#fffef5" d="M109 28q38-6 71 10 35-16 71-10v77q-38-4-71 11-33-15-71-11Z"/>
+       <path d="M180 38v78" stroke="#738f79"/>
+       <path d="M122 45q23-1 44 9m-44 3q23-1 44 9m-44 3q23-1 44 9m-44 3q16 0 24 3M194 55q21-10 44-9m-44 21q21-10 44-9m-44 21q21-10 44-9m-44 21q12-6 26-7" stroke="#7f9987" stroke-width="3.4"/>
+       <path class="hilite" d="M121 57q23-1 46 9" pathLength="1" stroke="#f5c750" opacity=".65" stroke-width="11" stroke-linecap="butt"/>
+       <path d="M128 27v17l7-5 7 6V28" fill="#eab341" stroke="#936c20" stroke-width="1.5"/>
+       <g class="tourPen">
+        <path d="M205 87l6-17 55-50q4-4 9 1l5 6q4 4-1 8l-55 50-18 4Z" fill="#ffda6c"/>
+        <path d="M205 88l6-18 13 15Z" fill="#fffae0"/><path d="M205 88l3-7 5 6Z" fill="#225b47"/>
+        <path d="M262 24l14 14m-9-18 13 14"/><path d="M220 70l38-35" stroke="#fff9d3" stroke-width="3"/>
+       </g>
+      </g>
+     </g>
+     <g class="tourPlane">
+      <path class="tourTrail" d="M41 90C57 56 108 48 125 78S99 120 96 90s76-15 110-37" stroke="#548977" stroke-width="2" stroke-dasharray="5 6"/>
+      <g class="tourFly" stroke="#144f43" stroke-width="2.4">
+       <path fill="#fffdf2" d="M139 61 257 20l-33 99-39-31-19 16 2-30Z"/>
+       <path fill="#b4d6bd" d="m168 74 89-54-72 68-19 16Z"/>
+       <path fill="#367961" d="m170 80 15 8-19 16Z"/>
+       <path d="m182 63 50-28" stroke="#f1ba48" stroke-width="4"/>
+      </g>
+      <g stroke="#c58f27" stroke-width="3"><path d="m274 28 13-5m-15 20 7 2m-19-32 4-7"/></g>
+     </g>
+     <g class="tourGold">
+      <path d="M96 97C55 119 99 132 183 105S309 38 267 40" stroke="#82aa93" stroke-dasharray="5 6"/>
+      <g class="tourTwist">
+       <path d="M180 14Q186 14 198 49L235 55Q243 56 237 63L210 87 216 121Q217 130 209 126L180 110 149 126Q141 129 143 120L149 87 123 63Q117 56 125 55L162 49Q175 14 180 14Z" fill="#ffda66" stroke="#72561b" stroke-width="2.8"/>
+       <path d="M131 62l29 23-7 30 27-15 27 15-4-15 7-13 6 34q1 9-7 5l-29-16-31 16q-8 3-6-6l6-33-18-17Z" fill="#eeb745" stroke="none"/>
+       <path d="m163 62 8-1 10-23" stroke="#fff6c2" stroke-width="6"/>
+      </g>
+      <g stroke="#bf8831" stroke-width="3.5"><path d="m113 38-12-10m24-2-5-13m125 84 13 5m-21 8 7 11"/></g>
+     </g>
+    </svg>
+   </div>
+   <div id="tourWords" aria-live="polite" aria-atomic="true">
+    <h2 id="tourTitle"></h2><p id="tourCopy"></p>
+   </div>
+   <div id="tourDemo">新发展理念<div>创新、协调、<button id="tourBlank" aria-expanded="false" aria-label="揭晓关键词">绿色</button>、开放、共享</div></div>
+   <a id="tourIssue" href="https://github.com/AFan668/xigai-study/issues/new" target="_blank" rel="noopener noreferrer">反馈与纠错 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </div>
+  <div class="tourActions">
+   <button id="tourBack" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+   <div class="tourSteps" role="img"><i></i><i></i><i></i></div>
+   <button id="tourNext" autofocus><span>下一步</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <svg id="tourPointer" aria-hidden="true"><path id="tourLine" pathLength="1"/><path id="tourTip" d="M-9-12 0 0 9-12"/></svg>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle"><div class="aboutHead"><h2 id="aboutTitle">关于习概随身背</h2><form method="dialog"><button aria-label="关闭介绍" autofocus>×</button></form></div><div class="aboutText"><p>依据任课老师划定的期末重点，对照教材整理，部分内容参考了其他班的复习提纲。</p><p><strong>AFan668</strong> 借助 AI 完成考点编排、练习题编写与交互设计。</p><p>如有疏漏，欢迎指正。</p><button type="button" id="replayTour" aria-haspopup="dialog" aria-controls="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重看导览</button></div><div class="aboutActions"><a class="giveFeedback" href="https://github.com/AFan668/xigai-study/issues/new" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a><a class="giveStar" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">GitHub Star ↗</a></div></dialog><div id="shade" onclick="drawer(false)"></div><div class="wrap"><aside id="catalog"><div class="navtop"><nav id="tabs"></nav><button class="hideSide" aria-label="收起目录" title="收起目录" onclick="changePanel(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button></div><div id="scopes"></div><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜题目、关键词或页码" id="search" aria-label="搜索"></div><div id="rangePicker"><button id="filter" role="combobox" aria-expanded="false" aria-controls="rangeList" aria-haspopup="listbox"></button><div id="rangeList" role="listbox" aria-label="复习范围" hidden></div></div><div id="list"></div><div class="aboutNav"><button type="button" id="aboutOpen" aria-haspopup="dialog" aria-controls="about" onclick="document.getElementById('about').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>关于与反馈</button><a class="starLink" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给 AFan668 的习概随身背点 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5.2 5 .95 7L12 18l-5.75 3.5.95-7-5.2-5 7-.9Z"/></svg><span>GitHub Star</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></aside><main><div class="tools"><button id="showSide" class="mob" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>目录</button><span id="pos" class="long"></span><div class="row"><button class="round" onclick="font(-1)" aria-label="缩小字号">A−</button><button class="round" onclick="font(1)" aria-label="放大字号">A+</button></div><div class="modes" id="modes"></div></div><div id="quizNav" hidden></div><article><div id="readingLine"></div><div id="reader" tabindex="0" aria-label="题目和答案"><div id="paper"></div></div><div id="message" role="status" hidden></div><footer id="foot"></footer></article><div class="between row tiny" style="padding:14px 5px"><span id="notify">进度保存在本机浏览器</span><span class="long">← → 切题　　1 没掌握　　2 掌握了　　空格看答案</span></div></main></div>
 <script>
 const [db,order,chap,quiz]=[
  {
@@ -4321,7 +4465,7 @@ window.addEventListener('blur',closeRange)
 
 $('search').oninput=filter
 document.onkeydown=e=>{
- if($('about').open)return
+ if($('about').open||$('tour').open)return
  
  if(e.ctrlKey||e.altKey||e.metaKey)return
  if(e.key=='Escape')drawer(false)
@@ -4451,4 +4595,111 @@ compact.addEventListener('change',()=>{drawer(false);layoutPanel()})
 function init(){layoutPanel();motionState();font();manage();ensureVisible(true)}
 
 init()
+// Independent of saved answers. The sample never writes to the question bank.
+;(()=>{
+ const tour=$('tour'),about=$('about'),panel=$('catalog'),card=$('tourCard')
+ if(!tour || typeof tour.showModal!=='function'||!$('paper').children.length)return
+ const next=$('tourNext'),sample=$('tourBlank'),star=panel.querySelector('.starLink')
+ const seenKey='xg-guide-1'
+ const pages=[
+  ['从 55 个考点开始','依据老师划的期末重点，逐条对照教材，提炼出每道题的答题要点。遮住关键词试着回忆，再用 58 道自测题查漏补缺。'],
+  ['欢迎反馈与指正','个人整理难免有疏漏，还请包涵。如果发现答案有误、题意不清，或有改进建议，欢迎留言。'],
+  ['祝你期末顺利','如果这份资料帮到了你，欢迎到 GitHub 仓库点个 Star。感谢你的支持！']
+ ]
+ let step=0,slot,offset=0,replay=false
+ function resetSample(){
+  const open=sample.getAttribute('aria-expanded')==='true'
+  sample.setAttribute('aria-label',open?'绿色，重新遮住':'揭晓关键词')
+ }
+ sample.onclick=()=>{
+  sample.setAttribute('aria-expanded',String(sample.getAttribute('aria-expanded')!=='true'))
+  resetSample()
+  animate(sample,[{transform:'scale(.9)'},{transform:'scale(1.08)'},{transform:'none'}],230)
+ }
+ function point(){
+  if(!slot||!tour.open)return
+  document.body.classList.remove('fold')
+  document.body.classList.toggle('open',compact.matches)
+  panel.inert=false
+  panel.scrollTop=panel.scrollHeight
+  const r=slot.getBoundingClientRect(),w=tour.clientWidth,h=tour.clientHeight
+  const x=Math.max(82,Math.min(w-82,r.left+r.width/2))
+  const y=Math.min(h-54,Math.max(0,r.top))
+  // Keep space for the link and pointer when the device is rotated.
+  const gap=h<=510?40:76
+  tour.style.paddingBottom=(h-y+gap)+'px'
+  star.style.left=(x-73)+'px';star.style.top=y+'px';star.style.width='146px'
+  const sy=card.offsetTop+card.offsetHeight+7,ey=y-9,dy=ey-sy
+  const sx=card.offsetLeft+card.offsetWidth*(x<w/2 ? .32 : .48)
+  const bend=Math.max(-45,Math.min(45,(sx-x)*.28))
+  $('tourLine').setAttribute('d','M'+sx+' '+sy+' C'+(sx-bend)+' '+(sy+dy*.68)+' '+x+' '+(ey-dy*.75)+' '+x+' '+ey)
+  $('tourTip').setAttribute('transform','translate('+x+' '+ey+')')
+ }
+ function liftStar(){
+  // Let the real repository link stay clickable inside the modal, at its sidebar location.
+  offset=panel.scrollTop
+  slot=star.cloneNode(true);slot.removeAttribute('href');slot.removeAttribute('aria-label')
+  slot.className='tourSlot starLink';slot.setAttribute('aria-hidden','true');slot.style.visibility='hidden'
+  star.replaceWith(slot);tour.appendChild(star)
+  document.body.classList.add('touring')
+  point()
+ }
+ function putBack(){
+  if(!slot)return
+  slot.replaceWith(star);slot=null
+  star.removeAttribute('style');tour.style.removeProperty('padding-bottom')
+  document.body.classList.remove('open')
+  layoutPanel();panel.scrollTop=offset
+  void panel.offsetWidth
+  document.body.classList.remove('touring')
+ }
+ function draw(i){
+  const previous=card.getBoundingClientRect()
+  putBack()
+  step=i;tour.dataset.step=String(i+1)
+  $('tourTitle').textContent=pages[i][0];$('tourCopy').textContent=pages[i][1]
+  next.firstElementChild.textContent=i===2?'开始复习':'下一步'
+  tour.querySelector('.tourSteps').setAttribute('aria-label','第 '+(i+1)+' 步，共 3 步')
+  tour.querySelectorAll('.tourSteps i').forEach((dot,n)=>dot.classList.toggle('now',i===n))
+  $('tourScroll').scrollTop=0
+  if(i===2)liftStar()
+  if(tour.open){
+   next.focus({preventScroll:true})
+   card.getAnimations?.().forEach(a=>a.cancel())
+   const delta=previous.top-card.getBoundingClientRect().top
+   if(Math.abs(delta)>1)animate(card,[{transform:'translateY('+delta+'px)'},{transform:'none'}],285)
+  }
+  animate($('tourWords'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],240)
+ }
+ function begin(manual){
+  replay=manual
+  if(about.open)about.close()
+  sample.setAttribute('aria-expanded','false');resetSample()
+  draw(0)
+  tour.showModal()
+ }
+ function remember(){try{localStorage.setItem(seenKey,'1')}catch{}}
+ function finish(){
+  remember();putBack()
+  if(tour.open)tour.close()
+  if(compact.matches)drawer(false)
+  if(replay)(compact.matches||S.fold?$('showSide'):$('aboutOpen')).focus({preventScroll:true})
+ }
+ next.onclick=()=>step===2?finish():draw(step+1)
+ $('tourBack').onclick=()=>{if(step)draw(step-1)}
+ $('tourSkip').onclick=finish
+ $('replayTour').onclick=()=>begin(true)
+ tour.oncancel=e=>{e.preventDefault();finish()}
+ tour.onkeydown=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+  if(e.key==='ArrowLeft'&&step){e.preventDefault();draw(step-1)}
+  if(e.key==='ArrowRight'&&step<2){e.preventDefault();draw(step+1)}
+ }
+ star.addEventListener('click',()=>{if(tour.open)remember()})
+ window.addEventListener('resize',point)
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(slot)point()}).observe(card)
+ let seen=false
+ try{seen=localStorage.getItem(seenKey)==='1'}catch{}
+ if(!seen)begin(false)
+})()
 </script></html>
