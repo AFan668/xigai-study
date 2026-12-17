@@ -271,27 +271,37 @@ mark[role="button"].hide{color:transparent;-webkit-text-fill-color:transparent;t
 .aboutNav a,.aboutNav button{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#305c50;min-height:44px;font-size:13px;line-height:1.4;padding:5px 0;border:0;background:none;white-space:nowrap}
 .aboutNav button:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .aboutNav button svg{width:16px;height:16px;stroke-width:1.8}
-#about{box-sizing:border-box;width:min(540px,94vw);max-width:94vw;max-height:min(86dvh,760px);padding:0;border:1px solid #e1e8de;border-radius:21px;color:var(--ink);background:#fdfefb;box-shadow:0 22px 70px #0a2e222e;overflow:hidden}
+#about{box-sizing:border-box;width:min(465px,94vw);max-width:94vw;max-height:min(86dvh,760px);padding:0;border:1px solid #e1e8de;border-radius:21px;color:var(--ink);background:#fdfefb;box-shadow:0 22px 70px #0a2e222e;overflow:hidden}
 #about[open]{display:flex;flex-direction:column}
 #about::backdrop{background:#122e2561;backdrop-filter:blur(3px)}
 .aboutHead,.aboutActions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 24px;flex:none}
 .aboutHead{border-bottom:1px solid var(--rule)}
 .aboutHead h2{margin:0;font-size:21px;font-family:var(--serif);letter-spacing:.04em}
 .aboutHead button{display:grid;place-items:center;font:24px/1 sans-serif;color:var(--green);width:40px;height:40px;padding:0;border-radius:50%;background:#edf4ee}
-.aboutText{padding:0 26px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.aboutText{padding:18px 24px 20px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .aboutText h3{font-size:16px;color:var(--green);line-height:1.55;margin:16px 0 4px}
 .aboutText p{font-size:15px;line-height:1.75;margin:0}
-.aboutText .privacy{font-size:13px;color:#536960;margin-top:12px}
+.aboutText p+p{margin-top:12px}.aboutText strong{font-weight:650;color:var(--green)}
 .aboutActions{border-top:1px solid var(--rule)}
 .aboutActions a{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:550;text-decoration:none;min-height:44px;padding:8px 13px;border-radius:12px;white-space:nowrap}
 .giveFeedback{color:var(--green);background:var(--leaf)}
 .giveStar{background:var(--green);color:white}
 .aboutActions a:hover{filter:brightness(.94)}
-@media(max-width:540px){.aboutHead,.aboutActions{padding:10px 14px}.aboutText{padding:0 17px 15px}.aboutActions a{font-size:13px;padding:8px 9px}}
+@media(max-width:540px){.aboutHead,.aboutActions{padding:10px 14px}.aboutText{padding:16px 17px 18px}.aboutActions a{font-size:13px;padding:8px 9px}}
 @media(max-width:350px),(min-width:741px) and (max-width:960px){.aboutNav{padding:0}.aboutNav a,.aboutNav button{gap:3px;font-size:12px}.starLink svg:last-child{display:none}.aboutActions{gap:3px;padding:9px}.aboutActions a{font-size:12px;padding:7px}}
+
+#answer .concept{display:grid;grid-template-columns:1.6em 1fr;align-items:baseline;margin:5px 0 0}
+#answer .concept+.concept{border-top:1px solid #e7ede6;margin-top:10px;padding-top:9px}
+#answer .concept .num{min-width:0;font-size:var(--size);font-weight:600}
+.concept h3{margin:0;line-height:1.55;font-size:var(--size);color:var(--ink);font-weight:650;text-wrap:initial}
+.concept h3 span{color:var(--green);display:inline-block;margin-right:.8em}
+.concept p{margin:4px 0 0;line-height:1.7}
+.concept p.example{color:#496157;font-size:max(16px,calc(var(--size) - 1px));margin-top:4px}
+.concept p:not(.example){text-wrap:balance}.concept p mark{overflow-wrap:anywhere}.concept p mark+mark{white-space:nowrap}
+@media(max-width:550px){h1 .stem{display:block}.concept h3 span{margin-right:.55em}.concept h3{font-size:max(16px,calc(var(--size) - 1px))}#answer .concept{grid-template-columns:1.45em 1fr}}
 </style>
 <header><div class="row"><span class="logo"><svg viewBox="0 0 24 24"><path d="M2 4Q8 3 12 6Q16 3 22 4V20Q17 18 12 21Q6 18 2 20ZM12 6V21M5 9L9 10M5 13L9 14M16 9L19 8"/></svg></span><strong>习概随身背</strong></div><div class="row"><small id="stats"></small><div class="track"><span id="bar"></span></div><button id="fx" onclick="S.quiet=!S.quiet;motionState();persist()" aria-label="动效开关"><svg viewBox="0 0 24 24"><path d="M10 3Q10 12 1 13Q10 13 10 22Q11 13 19 13Q10 12 10 3ZM19 1V8M15.5 4.5H22.5"/></svg></button></div></header>
-<dialog id="about" aria-labelledby="aboutTitle"><div class="aboutHead"><h2 id="aboutTitle">关于习概随身背</h2><form method="dialog"><button aria-label="关闭介绍" autofocus>×</button></form></div><div class="aboutText"><h3>为什么做这个网页</h3><p>跟着老师划期末重点时，我用黄色荧光笔标了重点，又拿红笔圈出关键词。可再翻开书，答案就在眼前，很难知道自己到底能不能背出来。于是我把考点做成了这个网页。没记牢的词可以反复练，已经会的题就留到考前再看。</p><h3>内容从哪来</h3><p>我按老师上课讲的期末重点，逐条对照《习近平新时代中国特色社会主义思想概论》整理了 55 个考点。第 46 个考点的录音中断了，这一条参考了其他班的复习提纲，再按教材补齐。</p><h3>关于原创</h3><p>我是 AFan668。考点编排、背诵提示、自测练习和网页交互是我借助 AI 整理、设计和制作的。教材内容和课堂讲解分别来自教材编写组和授课老师。58 道自测题都是练习题，具体考试范围请以自己班老师的要求为准。</p><h3>欢迎来挑错</h3><p>如果有地方没讲清楚，或用起来不顺手，还请多包涵。欢迎在 GitHub 留言，告诉我是哪道题、哪一页，或者哪个按钮不好用。谢谢你帮我把它做得更好，祝大家期末顺利！</p><p class="privacy">反馈会公开显示，请只写题号和问题，别附上录音、教材或个人信息。</p></div><div class="aboutActions"><a class="giveFeedback" href="https://github.com/AFan668/xigai-study/issues/new" target="_blank" rel="noopener noreferrer">反馈建议 ↗</a><a class="giveStar" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">☆　去 GitHub 点个 Star ↗</a></div></dialog><div id="shade" onclick="drawer(false)"></div><div class="wrap"><aside id="catalog"><div class="navtop"><nav id="tabs"></nav><button class="hideSide" aria-label="收起目录" title="收起目录" onclick="changePanel(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button></div><div id="scopes"></div><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜题目、关键词或页码" id="search" aria-label="搜索"></div><div id="rangePicker"><button id="filter" role="combobox" aria-expanded="false" aria-controls="rangeList" aria-haspopup="listbox"></button><div id="rangeList" role="listbox" aria-label="复习范围" hidden></div></div><div id="list"></div><div class="aboutNav"><button type="button" id="aboutOpen" aria-haspopup="dialog" aria-controls="about" onclick="document.getElementById('about').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>关于与反馈</button><a class="starLink" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给 AFan668 的习概随身背点 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5.2 5 .95 7L12 18l-5.75 3.5.95-7-5.2-5 7-.9Z"/></svg><span>GitHub 点个 Star</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></aside><main><div class="tools"><button id="showSide" class="mob" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>目录</button><span id="pos" class="long"></span><div class="row"><button class="round" onclick="font(-1)" aria-label="缩小字号">A−</button><button class="round" onclick="font(1)" aria-label="放大字号">A+</button></div><div class="modes" id="modes"></div></div><div id="quizNav" hidden></div><article><div id="readingLine"></div><div id="reader" tabindex="0" aria-label="题目和答案"><div id="paper"></div></div><div id="message" role="status" hidden></div><footer id="foot"></footer></article><div class="between row tiny" style="padding:14px 5px"><span id="notify">进度保存在本机浏览器</span><span class="long">← → 切题　　1 没掌握　　2 掌握了　　空格看答案</span></div></main></div>
+<dialog id="about" aria-labelledby="aboutTitle"><div class="aboutHead"><h2 id="aboutTitle">关于习概随身背</h2><form method="dialog"><button aria-label="关闭介绍" autofocus>×</button></form></div><div class="aboutText"><p>依据任课老师划定的期末重点，对照教材整理，部分内容参考了其他班的复习提纲。</p><p><strong>AFan668</strong> 借助 AI 完成考点编排、练习题编写与交互设计。</p><p>如有疏漏，欢迎指正。</p></div><div class="aboutActions"><a class="giveFeedback" href="https://github.com/AFan668/xigai-study/issues/new" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a><a class="giveStar" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">GitHub Star ↗</a></div></dialog><div id="shade" onclick="drawer(false)"></div><div class="wrap"><aside id="catalog"><div class="navtop"><nav id="tabs"></nav><button class="hideSide" aria-label="收起目录" title="收起目录" onclick="changePanel(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button></div><div id="scopes"></div><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜题目、关键词或页码" id="search" aria-label="搜索"></div><div id="rangePicker"><button id="filter" role="combobox" aria-expanded="false" aria-controls="rangeList" aria-haspopup="listbox"></button><div id="rangeList" role="listbox" aria-label="复习范围" hidden></div></div><div id="list"></div><div class="aboutNav"><button type="button" id="aboutOpen" aria-haspopup="dialog" aria-controls="about" onclick="document.getElementById('about').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>关于与反馈</button><a class="starLink" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给 AFan668 的习概随身背点 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5.2 5 .95 7L12 18l-5.75 3.5.95-7-5.2-5 7-.9Z"/></svg><span>GitHub Star</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></aside><main><div class="tools"><button id="showSide" class="mob" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>目录</button><span id="pos" class="long"></span><div class="row"><button class="round" onclick="font(-1)" aria-label="缩小字号">A−</button><button class="round" onclick="font(1)" aria-label="放大字号">A+</button></div><div class="modes" id="modes"></div></div><div id="quizNav" hidden></div><article><div id="readingLine"></div><div id="reader" tabindex="0" aria-label="题目和答案"><div id="paper"></div></div><div id="message" role="status" hidden></div><footer id="foot"></footer></article><div class="between row tiny" style="padding:14px 5px"><span id="notify">进度保存在本机浏览器</span><span class="long">← → 切题　　1 没掌握　　2 掌握了　　空格看答案</span></div></main></div>
 <script>
 const [db,order,chap,quiz]=[
  {
@@ -1052,13 +1062,14 @@ const [db,order,chap,quiz]=[
    "q": "社会主义基本经济制度的主要内容有哪些？",
    "loc": "“将公有制为主体”起，连续读完三个并列部分",
    "body": [
-    "1 所有制。公有制为主体、多种所有制经济共同发展。",
-    "2 分配制度。按劳分配为主体、多种分配方式并存。",
-    "3 资源配置。社会主义市场经济体制。",
-    "辨 最容易漏掉第三点。前两句的结尾分别是“共同发展”和“并存”，不要互换。问主要内容时直接列三项。"
+    "所有制 厂房和机器归谁所有？ 国有厂和集体厂属于公有制经济，私人开办的面包厂属于非公有制经济。 公有制为主体、多种所有制经济共同发展。",
+    "分配制度 收入按什么来分？ 国有厂工人按劳动贡献取酬，属于按劳分配。股东按股份分红，属于按资本分配。 按劳分配为主体、多种分配方式并存。",
+    "资源配置 面粉和人手用在哪儿？ 全麦面包热销，厂家就调更多面粉和人手去生产。市场在资源配置中起决定性作用，政府则要做好食品安全监管等工作。 社会主义市场经济体制。"
    ],
    "keys": [
+    "公有制为主体",
     "共同发展",
+    "按劳分配为主体",
     "并存",
     "社会主义市场经济体制"
    ],
@@ -1068,23 +1079,36 @@ const [db,order,chap,quiz]=[
    "parts": [
     [
      "1",
-     "所有制。公有制为主体、多种所有制经济共同发展。"
+     "公有制为主体、多种所有制经济共同发展。"
     ],
     [
      "2",
-     "分配制度。按劳分配为主体、多种分配方式并存。"
+     "按劳分配为主体、多种分配方式并存。"
     ],
     [
      "3",
-     "资源配置。社会主义市场经济体制。"
-    ],
-    [
-     "辨",
-     "最容易漏掉第三点。前两句的结尾分别是“共同发展”和“并存”，不要互换。问主要内容时直接列三项。"
+     "社会主义市场经济体制。"
     ]
    ],
    "pgno": 124,
-   "names": "推动高质量发展"
+   "names": "推动高质量发展",
+   "frames": [
+    [
+     "所有制",
+     "厂房和机器归谁所有？",
+     "国有厂和集体厂属于公有制经济，私人开办的面包厂属于非公有制经济。"
+    ],
+    [
+     "分配制度",
+     "收入按什么来分？",
+     "国有厂工人按劳动贡献取酬，属于按劳分配。股东按股份分红，属于按资本分配。"
+    ],
+    [
+     "资源配置",
+     "面粉和人手用在哪儿？",
+     "全麦面包热销，厂家就调更多面粉和人手去生产。市场在资源配置中起决定性作用，政府则要做好食品安全监管等工作。"
+    ]
+   ]
   },
   "22": {
    "id": 22,
@@ -3238,7 +3262,7 @@ const [db,order,chap,quiz]=[
   {
    "ref": 21,
    "q": "简述我国社会主义基本经济制度的三项主要内容。",
-   "hint": "试着回答三个问题。生产资料归谁所有？收入怎样分配？资源怎样配置？",
+   "hint": "想想一家面包厂。厂房和机器归谁？工人和股东各凭什么获得收入？全麦面包更畅销时，面粉和人手会怎么调？",
    "g": "简答题",
    "labels": [
     "所有制",
@@ -3246,9 +3270,9 @@ const [db,order,chap,quiz]=[
     "资源配置"
    ],
    "answers": [
-    "所有制。公有制为主体、多种所有制经济共同发展。",
-    "分配制度。按劳分配为主体、多种分配方式并存。",
-    "资源配置。社会主义市场经济体制。"
+    "公有制为主体、多种所有制经济共同发展。",
+    "按劳分配为主体、多种分配方式并存。",
+    "社会主义市场经济体制。"
    ],
    "extra": "",
    "material": "",
@@ -3983,6 +4007,11 @@ function drawAnswer(){
   if('据辨解记纲'.includes(k)){if(hide&&k!='据')continue;html+='<div class="note '+('据辨'.includes(k)?'hot':'')+'"><b>'+({辨:'易错',解:'理解',记:'背法',纲:'答题思路'}[k])+'</b>'+t+'</div>';continue}
   if(k==='问'){html+='<h3>'+t+'</h3>';continue}
   if(k==='论'||k==='引')html+='<h3>'+(k==='论'?'换成论述题，怎么展开？':'示范作答')+'</h3>'
+  if(e.frames && Number(k)){
+   const [term,question,example]=e.frames[Number(k)-1]
+   html+='<section class="concept"><b class="num">'+k+'</b><div><h3><span>'+term+'</span>'+question+'</h3><p>'+hit(t)+'</p>'+(hide?'':'<p class="example">'+example+'</p>')+'</div></section>'
+   continue
+  }
   html+=Number(k)?'<p class="point"><b class="num">'+k+'</b><span>'+hit(t)+'</span></p>':'<p>'+hit(t)+'</p>'
  }
  if(prompt)prompt+='</div>'
@@ -4011,7 +4040,7 @@ function redraw(){
  }
  if(isQuiz()){bottom();drawQuiz();return}
  let e=db[cur()]
- $('paper').innerHTML='<div class="eyebrow"><span class="tag">'+e.info+'</span>'+e.chapter+'　考点 '+num(e.id)+'</div><h1>'+e.q+'</h1><div class="meta">教材 '+e.pg+' 页</div><div id="solution"></div><details><summary>课本位置</summary><div>'+e.names+'　'+e.loc+'</div></details>'
+ $('paper').innerHTML='<div class="eyebrow"><span class="tag">'+e.info+'</span>'+e.chapter+'　考点 '+num(e.id)+'</div><h1>'+(e.frames?e.q.replace('社会主义基本经济制度','<span class="stem">社会主义基本经济制度</span>'):e.q)+'</h1><div class="meta">教材 '+e.pg+' 页</div><div id="solution"></div><details><summary>课本位置</summary><div>'+e.names+'　'+e.loc+'</div></details>'
  drawAnswer();bottom()
 }
 function attempt(i=cur()){
