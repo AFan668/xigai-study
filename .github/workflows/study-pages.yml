@@ -19,7 +19,7 @@ jobs:
           set -euo pipefail
           mkdir site
           cat > manifest.sha256 <<'SUMS'
-          19370b80f831b4ab2e7a86d87006609b0d9d029d0be324c715924035ebdd813b  index.html
+          c570ed8ad96a8c195326f96b257fc91ece773b8c7ea616f36cbbc72b7585ae6f  index.html
           0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  pdfjs-LICENSE.txt
           0d29c4871eff0b72f3896825f2673ddf7dfbccf815a7095a5d14f5aa68fab0e5  reader.mjs
           0b91da1827bf7b9ad57d3cb67f27c12de939238934c0c66d58ea4483972abb74  text-0.bin
@@ -35,7 +35,7 @@ jobs:
             curl --fail --silent --show-error --retry 3 --max-time 60 "$base/$part" -o "site/$name"
           done < manifest.sha256
           # Remove any hosting-provider scripts appended after the original HTML.
-          truncate -s 265702 site/index.html
+          truncate -s 280458 site/index.html
           (cd site && sha256sum -c ../manifest.sha256)
       - uses: actions/upload-pages-artifact@v3
         with:
