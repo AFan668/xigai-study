@@ -1472,7 +1472,7 @@ article{border:1px solid var(--paper)}
 .aboutLine .starInvite a{color:var(--green);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;white-space:nowrap}
 .aboutLine .starInvite a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 html[data-folio] {--folio-ease:cubic-bezier(.28,.11,.32,1);--folio-spring:cubic-bezier(.2,.9,.25,1.02)}
-html[data-folio] body:not(.still) :is(.gem .glint,#heroStar .gem){animation:none}
+html[data-folio] body:not(.still) #heroStar .gem{animation:none}
 html[data-folio] #stats{font-variant-numeric:tabular-nums}
 html[data-folio] #paper .op strong{display:grid;place-items:center;width:1.9em;height:1.9em;flex-shrink:0;border:1px solid var(--rule,#d3dbd4);border-radius:50%;font-size:14px;line-height:1}
 html[data-folio] #paper .op:is(.pick,.correct) strong{color:var(--on,#fff);background:var(--ok,var(--green));border-color:transparent}
@@ -1480,7 +1480,7 @@ html[data-folio] #paper .op.pick strong{background:var(--brand,var(--green))}
 html[data-folio] #paper .op.incorrect strong{background:var(--oops,#944115);color:var(--on,#fff);border-color:transparent}
 html[data-folio] #paper .op i{min-width:2.2em;text-align:right}
 html[data-folio] #paper .op span{flex:1;min-width:0}
-html[data-folio] .winOrbit{opacity:0}
+html[data-folio] .winOrbit{display:none}
 html[data-folio] #winMedal:before{opacity:.25}
 html[data-folio] #rankWin{background:radial-gradient(ellipse at 50% 45%,#253d38 0%,#0d2323 65%,#081919 100%)}
 html[data-folio] #winTag{color:#f8dc9d}
@@ -1493,6 +1493,8 @@ html[data-folio] #winTag{color:#f8dc9d}
 .folioFlight{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden;contain:strict}
 .folioSpark{top:0;left:0;background:#efb443;border-radius:50%;box-shadow:0 0 5px #ffcf57aa}
 .folioSpark.head{background:none;box-shadow:none;filter:drop-shadow(0 0 3px #e6922599)}
+.folioCatch{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);right:max(14px,env(safe-area-inset-right,0px));width:40px;height:40px;pointer-events:none;z-index:11;border-radius:50%;background:var(--paper,#fff);box-shadow:0 2px 12px #572d161f}
+.folioCatch .gem{width:100%;height:100%}
 .folioSpark.head svg{display:block;width:100%;height:100%}
 .folioRing{position:absolute;pointer-events:none;inset:3px;min-width:0;border:1px solid #d9a13b;border-radius:50%;box-shadow:0 0 6px #ffa42338}
 @media(prefers-reduced-motion:no-preference){
@@ -2009,7 +2011,7 @@ body.focusStudy #pos{display:inline-block;white-space:nowrap}
  </div>
 </dialog>
 <dialog id="achievement" class="newPane" aria-label="掌握进度">
- <div class="paneHead"><strong>掌握进度</strong><button id="soundSwitch" type="button" aria-label="升级音效"></button><button id="motionSwitch" onclick="S.quiet=!S.quiet;motionState();persist()"></button><button class="paneClose" onclick="$('achievement').close()" aria-label="关闭进度">×</button></div>
+ <div class="paneHead"><strong>掌握进度</strong><button id="soundSwitch" type="button" aria-label="升级音效"></button><button id="motionSwitch" onclick="toggleMotion()"></button><button class="paneClose" onclick="$('achievement').close()" aria-label="关闭进度">×</button></div>
  <div id="heroStar"></div><h2 id="starName"></h2><div id="starInfo" aria-live="polite"></div>
  <div id="levels" role="group" aria-label="选择星级预览"></div><div id="rankActions"><button id="playRanks"></button><button id="lastRank"></button></div>
 </dialog>
@@ -2984,12 +2986,18 @@ document.onkeydown=e=>{
  if(e.code==='Space'&&!e.target.matches('summary')&&!isQuiz()&&S.mode&&(!e.target.matches('button')||e.target.closest('.modes'))){e.preventDefault();reveal=!reveal;showSolution()}
 }
 const reader=$('reader'),list=$('list'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),mouse=matchMedia('(hover:hover) and (pointer:fine)')
-const quiet=()=>reduced.matches||S.quiet
+// 减弱动态效果始终默认生效。仅响应用户本页的主动选择，不写入历史偏好。
+let motionThisVisit=false
+const quiet=()=>reduced.matches?!motionThisVisit:!!S.quiet
+function toggleMotion(){
+ if(reduced.matches)motionThisVisit=!motionThisVisit
+ else{S.quiet=!S.quiet;persist()}
+ motionState()
+}
 let painted='',key='',skipScroll=false,seq=0
 function motionState(){
  document.body.classList.toggle('still',!!quiet())
- $('motionSwitch').textContent=reduced.matches?'已减弱动效':quiet()?'开启动效':'关闭动效'
- $('motionSwitch').disabled=reduced.matches
+ $('motionSwitch').textContent=reduced.matches?(motionThisVisit?'恢复减弱':'本次开启动效'):quiet()?'开启动效':'关闭动效'
  if(achievement.open){stopReel();rankControls()}
  if(quiet()){folio.clear();document.getAnimations?.().forEach(x=>x.cancel());resetGlow()}
 }
@@ -3085,7 +3093,7 @@ document.addEventListener('pointerout',e=>{if(!e.relatedTarget)resetGlow()})
 list.addEventListener('scroll',resetGlow,{passive:true})
 reader.addEventListener('scroll',progress,{passive:true})
 new ResizeObserver(progress).observe($('paper'))
-reduced.addEventListener?.('change',motionState)
+reduced.addEventListener?.('change',()=>{motionThisVisit=false;motionState()})
 let startTouch=null
 reader.addEventListener('touchstart',e=>{
  let t=e.touches[0]
@@ -3784,14 +3792,17 @@ function renderRank(){
  if(!folio.active()&&i===rankOf(prev))burstRank(btn,i,false)
 }
 function burstRank(btn,i,level){
- if(quiet()||!btn.firstChild?.animate)return
- if(folio.active())return folio.orbit(btn,i)
+ if(quiet()||document.hidden||!btn.firstChild?.animate)return
+ // 预览和真实升级走同一套动作。设备配置只影响刻度和粒子密度。
+ if(folio.active())folio.orbit(btn,i)
+ const sparse=folio.light()
  const full=level&&i===5,big=btn===$('heroStar')||btn===medal,gem=btn.firstChild
  const scale=big?btn.clientWidth/116:1
  const color=ranks[i][2],gold='#efac31',ink=ranks[i][3]
  const pop=level?220:0,at=full?940:pop
  function fx(css,frames,life,delay=0,easing='linear'){
   const el=document.createElement('i')
+  el.className='folioFlare'
   el.setAttribute('aria-hidden','true')
   el.style.cssText='position:absolute;pointer-events:none;'+css
   btn.append(el)
@@ -3806,8 +3817,9 @@ function burstRank(btn,i,level){
    fx('z-index:-2;width:224%;height:166%;background:'+rays+';mask-image:radial-gradient(ellipse,#000 10%,#0008 34%,transparent 68%);-webkit-mask-image:radial-gradient(ellipse,#000 10%,#0008 34%,transparent 68%)',
     [{opacity:0,transform:'scale(.42)'},{opacity:.65,offset:.14,transform:'scale(1)'},{opacity:0,transform:'scale(1.16) rotate(22deg)'}],full?1820:1030,160)
   }
-  for(let n=0;n<(big?10:5);n++){
-   const a=2*Math.PI*n/(big?10:5),x=Math.cos(a)*(big?94:35)*scale,y=Math.sin(a)*(big?60:26)*scale
+  const sparks=big&&!sparse?10:5
+  for(let n=0;n<sparks;n++){
+   const a=2*Math.PI*n/sparks,x=Math.cos(a)*(big?94:35)*scale,y=Math.sin(a)*(big?60:26)*scale
    fx('width:4px;height:4px;border-radius:50%;background:'+ink,[{opacity:0,transform:'translate('+x+'px,'+y+'px)'},{opacity:.95,offset:.35},{opacity:0,transform:'translate(0,0)'}],205,0,'ease-in')
   }
  }else gem.animate([{transform:'scale(.75) rotate(-14deg)'},{transform:'scale(1.18) rotate(8deg)'},{transform:'none'}],{duration:470,easing:'ease-out'})
@@ -3816,7 +3828,7 @@ function burstRank(btn,i,level){
   if(big)btn.animate([{transform:'translateY(0)'},{transform:'translateY(5px)'},{transform:'translateY(-2px)'},{transform:'none'}],{duration:180,delay:940})
  }
  for(let wave=0;wave<(full?2:1);wave++){
-  const delay=wave?at:pop,life=wave?1130:level?820:510,amount=level?9+i*2:6
+  const delay=wave?at:pop,life=wave?1130:level?820:510,amount=level?(sparse?6+i:9+i*2):6
   if(level){
    fx('inset:8%;border:2px solid '+(wave?gold:color)+';border-radius:50%',
     [{opacity:1,transform:'scale(.55)'},{opacity:.58,offset:.33},{opacity:0,transform:'scale('+(wave?2.22:1.81)+')'}],wave?640:500,delay,'ease-out')
@@ -3897,7 +3909,7 @@ const folio=(()=>{
  function clear(){
   for(const a of running)a.cancel()
   running.clear()
-  document.querySelectorAll('.folioFlight,.folioRing,.folioWash').forEach(n=>n.remove())
+  document.querySelectorAll('.folioFlight,.folioRing,.folioWash,.folioCatch').forEach(n=>n.remove())
  }
  const dock=document.createElement('div'),headerRow=$('fx').parentElement
  dock.id='compactDock'
@@ -3920,14 +3932,19 @@ const folio=(()=>{
  },true)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()})
  window.addEventListener('pagehide',clear)
- window.addEventListener('resize',()=>{if(document.querySelector('.folioFlight'))clear()})
+ // 手机地址栏收起也会触发 resize，不能因此中断收星。
+ let flightWidth=innerWidth
+ window.addEventListener('resize',()=>{
+  if(innerWidth!==flightWidth&&document.querySelector('.folioFlight'))clear()
+  flightWidth=innerWidth
+ })
  function lift(el,dir,lag=0){
   play(el,[{opacity:.36,transform:'translate3d('+dir+'px,0,0)'},{opacity:1,transform:'none'}],195,lag)
  }
  function intro(dir){
   const page=$('paper');page.style.animation='none'
   if(!ok())return
-  const x=dir*(light()?7:14)
+  const x=dir*14
   for(const el of page.children){
    if(el.hidden||el.tagName==='SCRIPT')continue
    const body=el.id==='solution'||el.classList.contains('choiceSet')
@@ -3936,7 +3953,7 @@ const folio=(()=>{
  }
  function answer(el){
   if(!ok())return
-  const kids=[...el.children].filter(b=>!b.hidden).slice(0,light()?2:6)
+  const kids=[...el.children].filter(b=>!b.hidden).slice(0,6)
   for(let i=0;i<kids.length;i++)play(kids[i],[{opacity:.22,transform:'translateY(6px)'},{opacity:1,transform:'none'}],210,Math.min(i*28,95))
  }
  function wash(el,hidden){
@@ -3970,20 +3987,34 @@ const folio=(()=>{
   play($('stats'),[{opacity:.64,transform:'translateY(3px)'},{opacity:1,transform:'none'}],245)
  }
  function flight(){
-  const btn=$('fx'),start=document.querySelector('#foot [data-mark=done] svg')||document.querySelector('#foot [data-mark=done]')
-  if(!ok()||!start)return
-  document.querySelectorAll('.folioFlight,.folioRing').forEach(el=>el.remove())
-  const from=start.getBoundingClientRect(),to=btn.getBoundingClientRect()
-  play(start,[{transform:'scale(.6)'},{transform:'scale(1.22)',offset:.48},{transform:'none'}],310)
-  if(!to.width)return
-  if(!from.width||light()||to.bottom>=from.top)return landing(btn)
+  const button=document.querySelector('#foot [data-mark=done]')
+  if(!ok()||!button)return
+  const mark=button.querySelector('svg')
+  // 窄屏只显示按钮文字，仍从按钮中心起飞。
+  const start=mark?.getBoundingClientRect().width?mark:button
+  let btn=$('fx')
+  document.querySelectorAll('.folioFlight,.folioRing,.folioCatch').forEach(el=>el.remove())
+  const from=start.getBoundingClientRect()
+  if(!from.width)return
+  const temporary=!btn.offsetWidth
+  if(temporary){
+   btn=document.createElement('span')
+   btn.className='folioCatch';btn.setAttribute('aria-hidden','true')
+   btn.innerHTML=jewel(rankOf(S.done.length))
+   document.body.append(btn)
+  }
+  const to=btn.getBoundingClientRect()
+  const count=light()?6:10
+  if(start===mark)play(start,[{transform:'scale(.6)'},{transform:'scale(1.22)',offset:.48},{transform:'none'}],310)
   const x0=from.left+from.width/2,y0=from.top+from.height/2,x1=to.left+to.width/2,y1=to.top+to.height/2
   const flight=document.createElement('div');flight.className='folioFlight';flight.setAttribute('aria-hidden','true')
   document.body.append(flight)
-  const dx=Math.min(116,innerWidth-x1-12),distance=y0-y1,life=Math.min(680,440+distance*.25)
+  const distance=y0-y1,life=Math.min(760,490+Math.abs(distance)*.31)
+  const dx=Math.min(116,innerWidth-x1-14)
+  if(temporary)play(btn,[{opacity:0},{opacity:1,offset:.20},{opacity:1,offset:.8},{opacity:0}],life+600,0,'linear',()=>btn.remove())
   const sparkle='<svg viewBox="0 0 32 32"><path d="M16 1Q18 14 31 16Q18 18 16 31Q14 18 1 16Q14 14 16 1" fill="#ffcd57" stroke="#bc751c" stroke-width="1"/><path d="M16 7Q17 15 24 16Q17 17 16 25Q15 17 8 16Q15 15 16 7" fill="#fffce0"/></svg>'
-  for(let j=0;j<10;j++){
-   const dot=document.createElement('i'),size=j?8-j*.67:27
+  for(let j=0;j<count;j++){
+   const dot=document.createElement('i'),size=j?9-7*j/count:32
    dot.className='folioSpark'+(j?'':' head')
    dot.style.width=dot.style.height=size+'px'
    if(!j)dot.innerHTML=sparkle
@@ -3994,18 +4025,18 @@ const folio=(()=>{
     const scale=.42+.67*Math.sin(t*Math.PI)
     frames.push({opacity:Math.min(1,t*10,u*12)*(1-j*.085),transform:'translate3d('+(x-size/2)+'px,'+(y-size/2)+'px,0) scale('+scale+') rotate('+(t*110)+'deg)'})
    }
-   play(dot,frames,life-j*4,j*13,'linear',()=>{
+   play(dot,frames,life-j*4,j*(count===6?21:13),'linear',()=>{
     if(!flight.isConnected)return
     if(!j&&ok())landing(btn)
-    if(j===9)flight.remove()
+    if(j===count-1)flight.remove()
    })
   }
  }
  function orbit(btn,i){
   const gem=btn.firstElementChild
   if(!gem||!ok())return
-  const big=btn===medal,last=i===5
-  const stops=light()?24:60
+  const last=i===5
+  const stops=light()?36:60
   let strokes='',diamonds=''
   for(let j=0;j<stops;j++){
    const main=j%(stops/12)===0
@@ -4016,20 +4047,8 @@ const folio=(()=>{
   const dial=btn.lastElementChild
   play(dial,[{opacity:0,transform:'scale(.54) rotate(-35deg)'},{opacity:.96,offset:.68},{opacity:1,transform:'none'}],800)
   play(dial.lastElementChild,[{transform:'rotate(-62deg)'},{transform:'rotate(0)'}],last?1930:1370,60)
-  play(gem,[{transform:'scale(.52) rotate(-10deg)',opacity:0},{offset:.36,transform:'scale(1.07) rotate(2deg)',opacity:1},{transform:'none',opacity:1}],710)
-  if(last)play(gem.querySelector('.crown'),[{transform:'translateY(-17px)',opacity:0},{offset:.68,transform:'translateY(1px)',opacity:1},{transform:'none'}],490,310)
-  if(!big||light())return
-  for(let j=0;j<(last?12:6);j++){
-   const orbiting=document.createElement('span')
-   const a=j*2.399,rad=btn.clientWidth*(.54+(j%3)*.08)
-   const x=Math.cos(a)*rad,y=Math.sin(a)*rad*.81
-   orbiting.className='folioFlare';orbiting.setAttribute('aria-hidden','true')
-   orbiting.style.cssText='position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px;background:#ffe9a6;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)'
-   btn.append(orbiting)
-   play(orbiting,[{opacity:0,transform:'translate('+x*.8+'px,'+y*.8+'px) scale(.14)'},{opacity:1,offset:.4,transform:'translate('+x+'px,'+y+'px) scale(1)'},{opacity:0,transform:'translate('+x*1.04+'px,'+y*1.04+'px) scale(.12)'}],660,230+j*78,ease,()=>orbiting.remove())
-  }
  }
- return {active,ok,play,clear,intro,answer,wash,choice,flight,orbit,lift}
+ return {active,ok,light,play,clear,intro,answer,wash,choice,flight,orbit,lift}
 })()
 
 
