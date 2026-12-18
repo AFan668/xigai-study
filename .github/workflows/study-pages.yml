@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Assemble and verify the mobile edition
@@ -24,25 +24,25 @@ jobs:
           set -euo pipefail
           mkdir site
           cat > manifest.sha256 <<'SUMS'
-          e0010bfb2fe27098efa1eab721b4cfd682a8314ac2d7d338a6d8a55dbf4ba959  index.html
+          7f585d63b2d22ddbd1428a014c9f03c94e26d5ffd3042f0c51b45ab6e6b663a5  index.html
           1b29f8d00a659b4e7ebb1b2aa24fa85de4308c15dce454f608d58a74117e1295  handout.pdf
           0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  pdfjs-LICENSE.txt
-          0d29c4871eff0b72f3896825f2673ddf7dfbccf815a7095a5d14f5aa68fab0e5  reader.mjs
+          522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42  reader.mjs
           0b91da1827bf7b9ad57d3cb67f27c12de939238934c0c66d58ea4483972abb74  text-0.bin
           4cac1ee5089fefd21ad6e6a30963859a1dc9cd2cf64435a502494cbe260ad073  text-1.bin
           4bbaa9fc56caa664ff7d390b6a3c5deb1cb4d6c447e6f8fa155d873a0d29ea5a  text-2.bin
           a1c753408dab93168e5d1d7b0b46566bc21fd99c7aa487325c8cd227e3afca0d  text-3.bin
-          7fc442c268d107d656755252cf38c422a88e825b7f0caaac6a5f58364dff4179  worker.mjs
+          b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31  worker.mjs
           SUMS
           base='https://xigai-study-afan668.stormy-bead-3839.chatgpt.site'
           while read -r digest name; do
             case "$name" in
               index.html|handout.pdf) cp "web/$name" "site/$name" ;;
-              *) curl --fail --silent --show-error --retry 3 --max-time 60 "$base/$name" -o "site/$name" ;;
+              *) curl --fail --silent --show-error --retry 3 --max-time 60 "$base/$name?v=6.5.438" -o "site/$name" ;;
             esac
           done < manifest.sha256
           (cd site && sha256sum -c ../manifest.sha256)
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: site
   deploy:
@@ -57,4 +57,4 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - id: publish
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
