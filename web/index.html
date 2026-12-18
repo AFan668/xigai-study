@@ -1440,6 +1440,137 @@ article{border:1px solid var(--paper)}
  #answer .point .num{margin-right:.58em}
 }
 </style>
+<style id="folioStyle">.aboutLine .starInvite{display:block;text-wrap:balance}
+@media(max-height:510px) and (min-width:540px){
+ #tour[data-step="4"] #tourCard{width:min(630px,100%)}
+ #tour[data-step="4"] #tourTitle{margin-top:0}
+ #introContact .starInvite{display:inline}
+ #introContact .starInvite:before{content:" "}
+}
+.aboutLine .starInvite a{color:var(--green);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;white-space:nowrap}
+.aboutLine .starInvite a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-folio] {--folio-ease:cubic-bezier(.28,.11,.32,1);--folio-spring:cubic-bezier(.2,.9,.25,1.02)}
+html[data-folio] body:not(.still) :is(.gem .glint,#heroStar .gem){animation:none}
+html[data-folio] #stats{font-variant-numeric:tabular-nums}
+html[data-folio] #paper .op strong{display:grid;place-items:center;width:1.9em;height:1.9em;flex-shrink:0;border:1px solid var(--rule,#d3dbd4);border-radius:50%;font-size:14px;line-height:1}
+html[data-folio] #paper .op:is(.pick,.correct) strong{color:var(--on,#fff);background:var(--ok,var(--green));border-color:transparent}
+html[data-folio] #paper .op.pick strong{background:var(--brand,var(--green))}
+html[data-folio] #paper .op.incorrect strong{background:var(--oops,#944115);color:var(--on,#fff);border-color:transparent}
+html[data-folio] #paper .op i{min-width:2.2em;text-align:right}
+html[data-folio] #paper .op span{flex:1;min-width:0}
+html[data-folio] .winOrbit{opacity:0}
+html[data-folio] #winMedal:before{opacity:.25}
+html[data-folio] #rankWin{background:radial-gradient(ellipse at 50% 45%,#253d38 0%,#0d2323 65%,#081919 100%)}
+html[data-folio] #winTag{color:#f8dc9d}
+.orbitDial{position:absolute;inset:-20%;width:140%;height:140%;pointer-events:none;overflow:visible;z-index:-1;color:#ffdf9f}
+#heroStar .orbitDial{inset:-13%;width:126%;height:126%;color:var(--ochre,#996620)}
+.orbitDial path,.orbitDial circle{vector-effect:non-scaling-stroke}
+.folioWash,.folioSpark{pointer-events:none;position:absolute;display:block;z-index:3;margin:0;padding:0;border:0}
+.folioWash{border-radius:4px;background:var(--mask,#fff1b0);box-shadow:inset 0 -2px var(--line,#d4a23f);overflow:hidden}
+.folioWash:after{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(transparent,#fff9d1,transparent)}
+.folioFlight{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden;contain:strict}
+.folioSpark{top:0;left:0;background:#efb443;border-radius:50%;box-shadow:0 0 5px #ffcf57aa}
+.folioSpark.head{background:none;box-shadow:none;filter:drop-shadow(0 0 3px #e6922599)}
+.folioSpark.head svg{display:block;width:100%;height:100%}
+.folioRing{position:absolute;pointer-events:none;inset:3px;min-width:0;border:1px solid #d9a13b;border-radius:50%;box-shadow:0 0 6px #ffa42338}
+@media(prefers-reduced-motion:no-preference){
+ html[data-folio] body:not(.still) :is(nav,.modes):before{transition:transform .26s var(--folio-spring)}
+ html[data-folio] body:not(.still) :is(#foot button,#toneOptions button,.drill .op,#fx){transition:transform .17s var(--folio-ease)}
+ html[data-folio] body:not(.still) :is(#foot button,#toneOptions button,.drill .op,#fx):enabled:active{transform:scale(.966)}
+ html[data-folio] body:not(.still) #list button.active:before{animation:folioEdge .24s var(--folio-ease)}
+ @keyframes folioEdge{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
+}
+@media(max-height:520px){#winGem .orbitDial{width:124%;height:124%;inset:-12%}}
+/* 阅读与手机空间 */
+html[data-folio] #paper h1{text-wrap:pretty}
+html[data-folio] #answer .point>span{min-width:0;text-wrap:pretty}
+html[data-folio] #answer mark.compactKey{white-space:nowrap}
+html[data-folio] #answer .point{line-height:1.85}
+html[data-folio] #foot button[data-mark][aria-pressed=true]{cursor:default;opacity:1}
+html[data-folio] #foot button[data-mark]:disabled svg{opacity:1}
+html[data-folio] header>.row:first-child{position:relative}
+html[data-folio] :is(#catalog,#reader,#tourScroll,#bookIndex,#journal,#shelf){overscroll-behavior:contain}
+html[data-folio] :is(#rangeList,#list,#bookIndex,#reader,#journal){scrollbar-width:thin}
+html[data-folio] :is(#rangeList,#reader,#list,#bookIndex,#bookScroll){overflow-anchor:none}
+html[data-folio] :where(button,summary,a,input,textarea):focus-visible{outline-offset:2px}
+html[data-folio] #catalog .group summary,html[data-folio] #toneOptions button{min-height:44px}
+html[data-folio] #filter.scored{gap:6px}
+html[data-folio] #bookIndex button{min-height:44px}
+html[data-folio] #bookIndex .selected{scroll-margin:48px 0}
+html[data-folio] #draft{min-height:70px}
+html[data-folio] .memoBottom{position:sticky;bottom:0;background:var(--paper,#fff);padding-block:4px}
+html[data-folio] #saved{font-size:13px}
+html[data-folio] #noteTitle{line-height:1.4}
+html[data-folio] #rangeList{scroll-padding-block:5px}
+html[data-folio] #rankWin::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-folio] #achievement #heroStar{margin-block:19px}
+html[data-folio] #winGem .gem{filter:drop-shadow(0 3px 10px var(--glow))}
+html[data-folio] #toneOptions{max-height:calc(100dvh - 78px);overflow:auto}
+html[data-folio] #foot .action button{white-space:nowrap}
+
+html[data-folio] #paper .op span{overflow-wrap:anywhere}
+@media(min-height:521px){
+ html[data-folio] body:not(.focusStudy) header #message:not([hidden]){position:absolute;inset:50% auto auto 0;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:7px;z-index:5;min-width:117px;min-height:41px;font-size:13px;white-space:nowrap;box-shadow:none;padding:0 6px 0 12px;border-radius:13px}
+ html[data-folio] header #message button{min-height:40px;margin:0;padding:4px 7px}
+ html[data-folio] body:not(.focusStudy):has(header #message:not([hidden])) header>.row:first-child>:not(#message){visibility:hidden}
+}
+@media(max-width:365px){
+ html[data-folio] #paper .op{gap:7px;padding-inline:9px}
+ html[data-folio] #paper .op strong{font-size:13px}
+ html[data-folio] #paper .op i{font-size:11px}
+ html[data-folio] #catalog #filter.scored{gap:4px}
+}
+@media(max-height:520px){
+ html[data-folio] body:not(.focusStudy) #journal{width:min(650px,98vw);max-height:calc(var(--visH,100dvh) - 8px);padding:9px 16px 6px;border-radius:15px}
+ html[data-folio] #journal #noteTabs,html[data-folio] #journal #noteTitle{margin:4px 0}
+ html[data-folio] #journal #draft{height:clamp(65px,calc(var(--visH,100dvh) - 250px),130px);min-height:60px}
+ html[data-folio] #journal .memoBottom{margin-top:2px;padding:1px 0}
+ html[data-folio] #journal .inkTools{margin:2px 0}
+ html[data-folio] #journal #noteTabs button{min-height:28px}
+ html[data-folio] #achievement #heroStar{margin-block:10px}
+ html[data-folio] #catalog #rangeList{position:fixed;inset:6px auto auto 6px;max-height:calc(100dvh - 16px)!important;width:min(310px,calc(100vw - 18px));z-index:10}
+ html[data-folio] #rangePicker{z-index:6}
+ html[data-folio] #catalog:has(#rangeList:not([hidden])){overflow:hidden;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-folio] body:not(.still) #rangeList:not([hidden]),html[data-folio] body:not(.still) #toneOptions:not([hidden]){animation:folioMenu .21s var(--folio-ease)}
+ html[data-folio] body:not(.still) #toneOptions{transform-origin:top right}
+ html[data-folio] body:not(.still) #bookIndex:not([hidden]){animation:folioPanel .26s var(--folio-ease)}
+ html[data-folio] body:not(.still) .newPane[open]{animation:folioSheet .31s var(--folio-ease)}
+ html[data-folio] body:not(.still) #book[open]{animation:folioSheet .25s var(--folio-ease)}
+ html[data-folio] body:not(.still) .rememberBox[open]>.recallText,html[data-folio] body:not(.still) .classNotes[open] p{animation:folioSheet .2s var(--folio-ease)}
+ html[data-folio] body:not(.still) .assessRow input:checked{animation:folioCheck .22s var(--folio-spring)}
+ @keyframes folioMenu{from{transform:scale(.98);opacity:.35}}
+ @keyframes folioPanel{from{transform:translateX(-18px);opacity:.55}}
+ @keyframes folioSheet{from{transform:translateY(12px);opacity:.42}}
+ @keyframes folioCheck{from{transform:scale(.7)}65%{transform:scale(1.08)}}
+}
+
+@media(max-width:550px){html[data-folio] #paper h1 .stem{display:block}}
+html[data-folio] #rankWin .folioFlare{pointer-events:none}
+html[data-folio] #answer mark.compactKey{overflow-wrap:normal}
+@media(forced-colors:active){.folioWash,.folioFlight,.folioRing{display:none}}
+#compactDock:empty,.focusStudy #compactDock{display:none}
+#compactDock:not(:empty){align-items:center;gap:2px;min-width:0}
+body:not(.focusStudy) #compactDock:not(:empty){display:flex}
+#compactDock #themeMode span{display:none}
+#compactDock #themeMode{min-width:36px;padding-inline:4px}
+#compactDock #fx{min-width:36px;width:36px}
+#compactDock #toneOptions{left:0;right:auto}
+#compactDock #message:not([hidden]){display:flex;position:static;transform:none;font-size:0;padding:0 6px;box-shadow:none}
+#compactDock #message button{margin:0;font-size:13px;min-height:34px;padding-inline:3px}
+@media(max-height:520px) and (min-width:540px){
+ body:not(.focusStudy) .tools #pos,body:not(.focusStudy) .tools #memoBtn span,body:not(.focusStudy) .tools #focusToggle span{display:none}
+ body:not(.focusStudy) .tools{gap:4px;justify-content:space-between}
+ body:not(.focusStudy) .tools #modes button{padding-inline:6px}
+ body:not(.focusStudy) .tools .row{gap:1px}
+ body:not(.focusStudy) .tools .round{padding:4px;min-width:31px}
+ body:not(.focusStudy) .tools #memoBtn{min-width:32px;padding-inline:5px}
+ body:not(.focusStudy) .tools #modes.test button{font-size:13px}
+ #compactDock:has(#message:not([hidden])) #themeMode{display:none}
+}
+
+</style>
 <style id="toneControlStyles">
 /* The button occupies the gutter and only the unused padding at the list edge. */
 #collapseRail{
@@ -1794,7 +1925,7 @@ body.focusStudy #pos{display:inline-block;white-space:nowrap}
    <div id="tourLevels" aria-hidden="true"></div>
    <div id="tourWords" aria-live="polite" aria-atomic="true">
     <h2 id="tourTitle"></h2><p id="tourCopy"></p><div id="introContact">
-<p class="aboutLine"><span aria-hidden="true">📚</span><span>依据课堂重点和教材整理，也参考了其他班的复习提纲。</span></p><p class="aboutLine"><span aria-hidden="true">✨</span><span>《习概随身背》由 <strong>6.3 Astra</strong> 全程制作。</span></p><p class="aboutLine"><span aria-hidden="true">💬</span><span>题目有误或用着不顺手，欢迎留言指正。</span></p><p class="aboutLine"><span aria-hidden="true">💡</span><span>也欢迎分享你用 AI 学习、做项目的经验和新想法。</span></p><p class="aboutLine"><span aria-hidden="true">☕</span><span>需要 GPT 代充，欢迎在 GitHub 留言。留言公开，请勿填写账号或联系方式。</span></p>
+<p class="aboutLine"><span aria-hidden="true">📚</span><span>依据课堂重点和教材整理，也参考了其他班的复习提纲。</span></p><p class="aboutLine"><span aria-hidden="true">✨</span><span>《习概随身背》由 <strong>6.3 Astra</strong> 全程制作。<span class="starInvite">Token 来之不易，觉得好用的话，动动手指去 <a href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">GitHub 点颗 🌟</a> 吧～</span></span></p><p class="aboutLine"><span aria-hidden="true">💬</span><span>题目有误或用着不顺手，欢迎留言指正。</span></p><p class="aboutLine"><span aria-hidden="true">💡</span><span>也欢迎分享你用 AI 学习、做项目的经验和新想法。</span></p><p class="aboutLine"><span aria-hidden="true">☕</span><span>需要 GPT 代充，欢迎在 GitHub 留言。留言公开，请勿填写账号或联系方式。</span></p>
    </div>
    </div>
    <button type="button" id="tourPlay" aria-haspopup="dialog" aria-controls="achievement"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20Z"/></svg><span>预览满级动画</span></button>
@@ -1815,7 +1946,7 @@ body.focusStudy #pos{display:inline-block;white-space:nowrap}
  </div>
  <svg id="tourPointer" aria-hidden="true"><path id="tourLine" pathLength="1"/><path id="tourTip" d="M-9-12 0 0 9-12"/></svg>
 </dialog>
-<dialog id="exam" aria-labelledby="examTitle"><div class="aboutHead"><h2 id="examTitle">题型与分值</h2><form method="dialog"><button aria-label="关闭题型与分值" autofocus>×</button></form></div><div class="scores"><table aria-label="各题分值"><tbody><tr><th scope="row">单选</th><td>10 题 × 1 分</td><td>10 分</td></tr><tr><th scope="row">多选</th><td>5 题 × 2 分</td><td>10 分</td></tr><tr><th scope="row">简答</th><td>4 题 × 7 分</td><td>28 分</td></tr><tr><th scope="row">论述</th><td>2 题 × 16 分</td><td>32 分</td></tr><tr><th scope="row">材料分析</th><td>1 题，4 小问 × 5 分</td><td>20 分</td></tr><tr><th scope="row">合计</th><td>无小作文</td><td>100 分</td></tr></tbody></table><p class="planNote"><strong>建议先复习占 80 分的大题。</strong><br>先列论述提纲，再背简答要点。练材料分析时，每一问都找一句材料作依据。最后用选择题查漏。</p><p>老师提醒，大题重点看<strong>第五、六、七、八、十七章</strong>。具体考法是课堂预测。</p></div></dialog><dialog id="about" aria-labelledby="aboutTitle"><div class="aboutHead"><h2 id="aboutTitle">关于习概随身背</h2><form method="dialog"><button aria-label="关闭介绍" autofocus>×</button></form></div><div class="aboutText"><p class="aboutLine"><span aria-hidden="true">📚</span><span>依据课堂重点和教材整理，也参考了其他班的复习提纲。</span></p><p class="aboutLine"><span aria-hidden="true">✨</span><span>《习概随身背》由 <strong>6.3 Astra</strong> 全程制作。</span></p><p class="aboutLine"><span aria-hidden="true">💬</span><span>题目有误或用着不顺手，欢迎留言指正。</span></p><p class="aboutLine"><span aria-hidden="true">💡</span><span>也欢迎分享你用 AI 学习、做项目的经验和新想法。</span></p><p class="aboutLine"><span aria-hidden="true">☕</span><span>需要 GPT 代充，欢迎在 GitHub 留言。留言公开，请勿填写账号或联系方式。</span></p><button type="button" id="replayTour" aria-haspopup="dialog" aria-controls="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重看导览</button></div><div class="aboutActions"><a class="giveFeedback" href="https://github.com/AFan668/xigai-study/issues/new" target="_blank" rel="noopener noreferrer">到 GitHub 留言</a><a class="giveStar" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">GitHub Star ↗</a></div></dialog><div id="shade" onclick="drawer(false)"></div><div class="wrap"><aside id="catalog"><div class="navtop"><nav id="tabs"></nav><button class="hideSide" aria-label="收起目录" title="收起目录" onclick="changePanel(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button></div><div id="scopes"></div><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜题目、关键词或页码" id="search" aria-label="搜索"></div><div id="rangePicker"><button id="filter" role="combobox" aria-expanded="false" aria-controls="rangeList" aria-haspopup="listbox"></button><div id="rangeList" role="listbox" aria-label="复习范围" hidden></div></div><div id="list"></div><a href="./handout.pdf" id="phonePrint" target="_blank" rel="noopener">查看打印版讲义</a><button id="examOpen" type="button" aria-haspopup="dialog" aria-controls="exam" onclick="openExam()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h2m3 0h3M8 16h2m3 0h3"/></svg>题型与分值<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><div class="aboutNav"><button type="button" id="aboutOpen" aria-haspopup="dialog" aria-controls="about" onclick="document.getElementById('about').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>关于与反馈</button><a class="starLink" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给 AFan668 的习概随身背点 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5.2 5 .95 7L12 18l-5.75 3.5.95-7-5.2-5 7-.9Z"/></svg><span>GitHub Star</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></aside><button type="button" id="collapseRail" aria-label="收起侧边栏" aria-controls="catalog" onclick="changePanel(false)"><svg aria-hidden="true" viewBox="0 0 18 22"><path d="M12 5 6 11l6 6"/></svg></button><button type="button" id="expandRail" aria-label="展开侧边栏" title="展开侧边栏" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><main><div class="tools"><button id="showSide" aria-label="目录" class="mob" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>目录</button><span id="pos" class="long"></span><div class="row"><button id="memoBtn" aria-label="我的笔记" title="我的笔记"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4L19 2l3 3-9 9zM17 4l3 3"/></svg><span>笔记</span></button><button class="round" onclick="font(-1)" aria-label="缩小字号">A−</button><button class="round" onclick="font(1)" aria-label="放大字号">A+</button></div><div class="modes" id="modes"></div><button type="button" id="focusToggle" aria-label="全屏背诵" title="全屏背诵" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4"/></svg><span>全屏</span></button><button type="button" id="exitFocus" aria-label="退出全屏" title="退出全屏" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/></svg><span>退出全屏</span></button></div><button type="button" id="showActions" aria-label="显示切题和掌握按钮" title="显示切题和掌握按钮" aria-controls="foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button><div id="quizNav" hidden></div><article><div id="readingLine"></div><div id="reader" tabindex="0" aria-label="题目和答案"><div id="paper"></div></div><div id="message" role="status" hidden></div><footer id="foot"></footer></article><div class="between row tiny" style="padding:14px 5px"><span id="notify">进度只保存在此浏览器</span><span class="long">← → 切题　　1 没掌握　　2 掌握了　　空格看答案</span><a id="printLink" href="./handout.pdf" target="_blank" rel="noopener">打印版</a></div></main></div>
+<dialog id="exam" aria-labelledby="examTitle"><div class="aboutHead"><h2 id="examTitle">题型与分值</h2><form method="dialog"><button aria-label="关闭题型与分值" autofocus>×</button></form></div><div class="scores"><table aria-label="各题分值"><tbody><tr><th scope="row">单选</th><td>10 题 × 1 分</td><td>10 分</td></tr><tr><th scope="row">多选</th><td>5 题 × 2 分</td><td>10 分</td></tr><tr><th scope="row">简答</th><td>4 题 × 7 分</td><td>28 分</td></tr><tr><th scope="row">论述</th><td>2 题 × 16 分</td><td>32 分</td></tr><tr><th scope="row">材料分析</th><td>1 题，4 小问 × 5 分</td><td>20 分</td></tr><tr><th scope="row">合计</th><td>无小作文</td><td>100 分</td></tr></tbody></table><p class="planNote"><strong>建议先复习占 80 分的大题。</strong><br>先列论述提纲，再背简答要点。练材料分析时，每一问都找一句材料作依据。最后用选择题查漏。</p><p>老师提醒，大题重点看<strong>第五、六、七、八、十七章</strong>。具体考法是课堂预测。</p></div></dialog><dialog id="about" aria-labelledby="aboutTitle"><div class="aboutHead"><h2 id="aboutTitle">关于习概随身背</h2><form method="dialog"><button aria-label="关闭介绍" autofocus>×</button></form></div><div class="aboutText"><p class="aboutLine"><span aria-hidden="true">📚</span><span>依据课堂重点和教材整理，也参考了其他班的复习提纲。</span></p><p class="aboutLine"><span aria-hidden="true">✨</span><span>《习概随身背》由 <strong>6.3 Astra</strong> 全程制作。<span class="starInvite">Token 来之不易，觉得好用的话，动动手指去 <a href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">GitHub 点颗 🌟</a> 吧～</span></span></p><p class="aboutLine"><span aria-hidden="true">💬</span><span>题目有误或用着不顺手，欢迎留言指正。</span></p><p class="aboutLine"><span aria-hidden="true">💡</span><span>也欢迎分享你用 AI 学习、做项目的经验和新想法。</span></p><p class="aboutLine"><span aria-hidden="true">☕</span><span>需要 GPT 代充，欢迎在 GitHub 留言。留言公开，请勿填写账号或联系方式。</span></p><button type="button" id="replayTour" aria-haspopup="dialog" aria-controls="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重看导览</button></div><div class="aboutActions"><a class="giveFeedback" href="https://github.com/AFan668/xigai-study/issues/new" target="_blank" rel="noopener noreferrer">到 GitHub 留言</a><a class="giveStar" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer">GitHub Star ↗</a></div></dialog><div id="shade" onclick="drawer(false)"></div><div class="wrap"><aside id="catalog"><div class="navtop"><nav id="tabs"></nav><button class="hideSide" aria-label="收起目录" title="收起目录" onclick="changePanel(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button></div><div id="scopes"></div><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜题目、关键词或页码" id="search" aria-label="搜索"></div><div id="rangePicker"><button id="filter" role="combobox" aria-expanded="false" aria-controls="rangeList" aria-haspopup="listbox"></button><div id="rangeList" role="listbox" aria-label="复习范围" hidden></div></div><div id="list"></div><a href="./handout.pdf" id="phonePrint" target="_blank" rel="noopener">查看打印版讲义</a><button id="examOpen" type="button" aria-haspopup="dialog" aria-controls="exam" onclick="openExam()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h2m3 0h3M8 16h2m3 0h3"/></svg>题型与分值<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><div class="aboutNav"><button type="button" id="aboutOpen" aria-haspopup="dialog" aria-controls="about" onclick="document.getElementById('about').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>关于与反馈</button><a class="starLink" href="https://github.com/AFan668/xigai-study" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给 AFan668 的习概随身背点 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5.2 5 .95 7L12 18l-5.75 3.5.95-7-5.2-5 7-.9Z"/></svg><span>GitHub Star</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></aside><button type="button" id="collapseRail" aria-label="收起侧边栏" aria-controls="catalog" onclick="changePanel(false)"><svg aria-hidden="true" viewBox="0 0 18 22"><path d="M12 5 6 11l6 6"/></svg></button><button type="button" id="expandRail" aria-label="展开侧边栏" title="展开侧边栏" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><main><div class="tools"><button id="showSide" aria-label="目录" class="mob" aria-controls="catalog" onclick="changePanel(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>目录</button><span id="pos" class="long"></span><div class="row"><button id="memoBtn" aria-label="我的笔记" title="我的笔记"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4L19 2l3 3-9 9zM17 4l3 3"/></svg><span>笔记</span></button><button class="round" onclick="font(-1)" aria-label="缩小字号">A−</button><button class="round" onclick="font(1)" aria-label="放大字号">A+</button></div><div class="modes" id="modes"></div><button type="button" id="focusToggle" aria-label="全屏背诵" title="全屏背诵" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4"/></svg><span>全屏</span></button><button type="button" id="exitFocus" aria-label="退出全屏" title="退出全屏" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/></svg><span>退出全屏</span></button></div><button type="button" id="showActions" aria-label="显示切题和掌握按钮" title="显示切题和掌握按钮" aria-controls="foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button><div id="quizNav" hidden></div><article><div id="readingLine"></div><div id="reader" tabindex="0" aria-label="题目和答案"><div id="paper"></div></div><div id="message" role="status" hidden></div><footer id="foot"></footer></article><div class="between row tiny" style="padding:14px 5px"><span id="notify">进度只保存在此浏览器</span><span class="long">← → 切题　　1 没掌握　　2 掌握了　　空格看答案</span><a id="printLink" href="./handout.pdf" target="_blank" rel="noopener">打印版</a></div></main></div>
 <dialog id="attachmentView" class="newPane" aria-labelledby="fileTitle">
  <div class="paneHead"><strong id="fileTitle"></strong><button aria-label="关闭预览" onclick="$('attachmentView').close()">×</button></div>
  <img hidden id="fileImage" alt="笔记图片">
@@ -2084,8 +2215,9 @@ function move(delta){
   else {hideMessage();filter()}
  }
 }
-function hideMessage(){dismissWin();memory=null;clearTimeout(alarm);$('message').hidden=true}
+function hideMessage(){dismissWin();memory=null;clearTimeout(alarm);$('message').hidden=true;if($('message').closest('header,#compactDock'))$('foot').before($('message'))}
 function rollback(){
+ folio.clear()
  syncProgress()
  if(!memory||progressOf(memory.i)!==memory.type)return
  const m=memory
@@ -2101,9 +2233,10 @@ function toggle(type){
  const i=cur(),prev=progressOf(i)
  syncProgress()
  if(i!==cur()||prev!==progressOf(i)||!ids.includes(i))return
- if(prev===type)type='fresh'
+ if(prev===type)return
  const y=list.scrollTop
  memory={i,prev,type,top:y,read:reader.scrollTop}
+ if(folio.active())folio.clear()
  const oldRank=rankOf(S.done.length)
  setStatus(S,i,type)
  const newRank=rankOf(S.done.length)
@@ -2113,6 +2246,13 @@ function toggle(type){
  keepAt=null
  let msg=$('message')
  msg.innerHTML='考点 '+num(i)+(type==='fresh'?' 已取消标记，回到待背':type==='done'?' 已掌握':' 已标为重点，仍在待背中')+'<button onclick="rollback()">撤销</button>'
+ if(folio.active()){
+  msg.firstChild.textContent=type==='done'?'已掌握':'没掌握'
+  msg.setAttribute('aria-label','考点 '+num(i)+' '+msg.firstChild.textContent)
+ }
+ if(folio.active()&&newRank===oldRank&&$('fx').offsetWidth&&document.querySelector('header').offsetWidth)document.querySelector('header>.row').append(msg)
+ else if(folio.active()&&newRank===oldRank&&$('compactDock')?.offsetWidth)$('compactDock').prepend(msg)
+ else $('foot').before(msg)
  msg.hidden=false;clearTimeout(alarm);alarm=setTimeout(hideMessage,newRank>oldRank?6500:4500)
  if(newRank>oldRank)celebrate(newRank,S.done.length)
  else if(type!=='fresh')signal(type)
@@ -2130,7 +2270,7 @@ function bottom(){
  for(const button of $('foot').querySelectorAll('button[data-mark]')){
   const pressed=button.dataset.mark===state
   button.setAttribute('aria-pressed',String(pressed))
-  if(pressed)button.title=state==='star'?'取消没掌握标记':'取消已掌握标记'
+  if(pressed){button.disabled=true;button.title=state==='star'?'没掌握':'已掌握'}
  }
  document.querySelectorAll('.pill').forEach(el=>el.remove())
  if(!isQuiz()&&state!='fresh'&&$('solution')){
@@ -2176,6 +2316,7 @@ function drawAnswer(){
   if(S.mode===2)html+='<button class="light show" onclick="reveal=false;showSolution()">再背一次</button>'
  }
  $('solution').innerHTML=prompt+'<div id="answer">'+html+'</div>'
+ for(const el of $('answer').querySelectorAll('mark'))if(el.textContent.length<=8)el.classList.add('compactKey')
  syncRecall()
  if(S.mode===1)syncWords()
 }
@@ -2193,7 +2334,11 @@ function setWord(el,hidden){
 }
 function toggleWords(){
  const box=$('answer')
- for(const el of box.querySelectorAll('mark'))setWord(el,reveal)
+ for(const el of box.querySelectorAll('mark')){
+  const change=el.classList.contains('hide')!==reveal
+  setWord(el,reveal)
+  if(change&&folio.ok()&&el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0)folio.wash(el,reveal)
+ }
  syncWords()
 }
 function setmode(i){
@@ -2215,7 +2360,7 @@ function redraw(){
  }
  if(isQuiz()){bottom();drawQuiz();return}
  let e=db[cur()]
- $('paper').innerHTML='<div class="eyebrow"><span class="tag '+('')+'">'+e.info+'</span>'+e.chapter+'　考点 '+num(e.id)+'</div><h1>'+(e.frames?e.q.replace('社会主义基本经济制度','<span class="stem">社会主义基本经济制度</span>'):e.q)+'</h1><div class="meta"><a href="#book" onclick="event.preventDefault();openBook('+e.id+')" aria-haspopup="dialog">'+icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14')+' 教材 '+e.pg+' 页</a>'+'</div><div id="solution"></div><details><summary>教材位置与题型依据</summary><div>'+e.names+'　'+e.loc+'<br>'+e.src+'</div></details>'
+ $('paper').innerHTML='<div class="eyebrow"><span class="tag '+('')+'">'+e.info+'</span>'+e.chapter+'　考点 '+num(e.id)+'</div><h1>'+((e.frames||e.id===21&&folio.active())?e.q.replace('社会主义基本经济制度','<span class="stem">社会主义基本经济制度</span>'):e.q)+'</h1><div class="meta"><a href="#book" onclick="event.preventDefault();openBook('+e.id+')" aria-haspopup="dialog">'+icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14')+' 教材 '+e.pg+' 页</a>'+'</div><div id="solution"></div><details><summary>教材位置与题型依据</summary><div>'+e.names+'　'+e.loc+'<br>'+e.src+'</div></details>'
  drawAnswer();bottom()
 }
 function attempt(i=cur()){
@@ -2274,10 +2419,12 @@ function pick(x){
   el.lastElementChild.textContent=active?'已选':''
  })
  $('checkChoice').disabled=!s.picked
+ folio.choice(document.querySelector('#paper .op[data-letter="'+x+'"]'))
 }
 function focusReview(){
  const target=$('qFeedback')
  if(!target)return
+ if(folio.active())folio.lift(target,7)
  const delta=target.getBoundingClientRect().top-reader.getBoundingClientRect().top
  const needed=delta+target.offsetHeight-reader.clientHeight+18
  const dy=target.classList.contains('feedback')?Math.max(0,Math.min(delta-18,needed)):delta-18
@@ -2604,7 +2751,7 @@ function motionState(){
  $('motionSwitch').textContent=reduced.matches?'已减弱动效':quiet()?'开启动效':'关闭动效'
  $('motionSwitch').disabled=reduced.matches
  if(achievement.open){stopReel();rankControls()}
- if(quiet()){document.getAnimations?.().forEach(x=>x.cancel());resetGlow()}
+ if(quiet()){folio.clear();document.getAnimations?.().forEach(x=>x.cancel());resetGlow()}
 }
 function font(delta=0){S.font=Math.max(16,Math.min(23,(S.font||18)+delta));document.documentElement.style.setProperty('--size',S.font+'px');persist();progress()}
 function animate(el,frames,ms,lag=0){
@@ -2628,6 +2775,7 @@ function tracks(){
 }
 function enter(dir){
  reader.scrollTop=0;progress()
+ if(folio.active())return folio.intro(dir)
  const page=$('paper')
  page.getAnimations().forEach(a=>a.cancel())
  if(!quiet()){
@@ -2642,6 +2790,7 @@ function tickMark(el){
  setWord(el,hidden)
  syncWords()
  el.getAnimations?.().forEach(animation=>animation.cancel())
+ if(folio.active())return folio.wash(el,hidden)
  if(!hidden)animate(el,[{backgroundColor:'#ffe692'},{backgroundColor:'transparent'}],190)
 }
 function showSolution(){
@@ -2650,7 +2799,8 @@ function showSolution(){
  let el=$('answer')
  if(!el)return
  if(y>el.offsetTop)reader.scrollTop=Math.max(0,el.offsetTop-24)
- animate(el,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],230)
+ if(folio.active())folio.answer(el)
+ else animate(el,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],230)
  progress()
 }
 function signal(type){
@@ -2658,6 +2808,11 @@ function signal(type){
  if(!btn)return
  animate(btn,[{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],180)
  if(quiet())return
+ if(folio.active()){
+  if(type==='done')folio.flight()
+  else folio.lift(document.querySelector('#foot [data-mark=star] svg'),-4)
+  return
+ }
  const r=btn.getBoundingClientRect()
  for(let j=0;j<7;j++){
   let el=document.createElement('i'),ang=(j-3)*.39
@@ -2909,6 +3064,10 @@ function updateBook(){
   const match=db[book.dataset.from]
   if(n===match.pgno)current=indexBox.querySelector('[data-id="'+match.id+'"]')
   current?.classList.add('selected')
+  if(folio.active()&&current&&!indexBox.hidden){
+   const top=current.getBoundingClientRect().top-indexBox.getBoundingClientRect().top
+   if(top<0||top+current.offsetHeight>indexBox.clientHeight)indexBox.scrollTop+=top-indexBox.clientHeight*.32
+  }
   $('refName').textContent=current && n===+current.dataset.n?topics[current.dataset.id]:'习概教材补划版'
  }
  if(!docPDF)return
@@ -3157,6 +3316,7 @@ function editInk(k){
  $('editor').hidden=!k;$('shelf').hidden=!!k
  for(const id of ['here','loose','archive'])$(id).setAttribute('aria-pressed',String(id===(k==='free'?'loose':k===originKey?'here':'archive')))
  if(k){
+  if(journal.open&&folio.active())folio.lift($('editor'),6)
   $('noteTitle').textContent=noteName(k)
   const stored=readInk(k)
   copyActive=false;inkArea.value=stored?.text||'';inkBase=signature(stored)
@@ -3381,10 +3541,11 @@ function renderRank(){
  previousCount=n;btn.innerHTML=jewel(i)
  btn.title=ranks[i][1]+' · 已掌握 '+n+' / 55';btn.setAttribute('aria-label',btn.title+'，查看掌握进度、音效与动效设置')
  if(syncView||!(n>prev)||quiet()||!btn.offsetWidth)return
- if(i===rankOf(prev))burstRank(btn,i,false)
+ if(!folio.active()&&i===rankOf(prev))burstRank(btn,i,false)
 }
 function burstRank(btn,i,level){
  if(quiet()||!btn.firstChild?.animate)return
+ if(folio.active())return folio.orbit(btn,i)
  const full=level&&i===5,big=btn===$('heroStar')||btn===medal,gem=btn.firstChild
  const scale=big?btn.clientWidth/116:1
  const color=ranks[i][2],gold='#efac31',ink=ranks[i][3]
@@ -3478,6 +3639,159 @@ $('lastRank').onclick=()=>drawRank(showing<0?5:-1)
 achievement.addEventListener('close',()=>{stopReel();$('heroStar').replaceChildren()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stopReel();rankControls()}})
 $('fx').onclick=()=>{drawRank();achievement.showModal()}
+
+const folio=(()=>{
+ const root=document.documentElement, ease='cubic-bezier(.28,.11,.32,1)'
+ const active=()=>root.hasAttribute('data-folio')
+ const light=()=>navigator.connection?.saveData||navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4
+ const ok=()=>active()&&!document.hidden&&!quiet()&&!!Element.prototype.animate
+ const running=new Set()
+ function play(el,frames,duration,delay=0,curve=ease,cleanup){
+  if(!el||!ok()){cleanup?.();return}
+  const a=el.animate(frames,{duration,delay,easing:curve,fill:'backwards'})
+  running.add(a)
+  const finish=()=>{running.delete(a);cleanup?.()}
+  a.onfinish=a.oncancel=finish
+  return a
+ }
+ function clear(){
+  for(const a of running)a.cancel()
+  running.clear()
+  document.querySelectorAll('.folioFlight,.folioRing,.folioWash').forEach(n=>n.remove())
+ }
+ const dock=document.createElement('div'),headerRow=$('fx').parentElement
+ dock.id='compactDock'
+ $('pos').after(dock)
+ const landscape=matchMedia('(max-height:520px) and (min-width:540px)')
+ function dockTools(){
+  const dest=landscape.matches?dock:headerRow
+  if($('fx').parentElement!==dest){
+   if(!$('message').hidden)hideMessage()
+   dest.append($('fx'),$('tonePicker'))
+  }
+ }
+ landscape.addEventListener('change',dockTools)
+ dockTools()
+ root.setAttribute('data-folio','')
+ $('list').addEventListener('toggle',e=>{
+  const el=e.target
+  if(!el.open||!ok()||!el.matches('details.group')||!el.contains(document.activeElement))return
+  for(const [j,b] of [...el.querySelectorAll('button')].slice(0,5).entries())lift(b,-6,j*20)
+ },true)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()})
+ window.addEventListener('pagehide',clear)
+ window.addEventListener('resize',()=>{if(document.querySelector('.folioFlight'))clear()})
+ function lift(el,dir,lag=0){
+  play(el,[{opacity:.36,transform:'translate3d('+dir+'px,0,0)'},{opacity:1,transform:'none'}],195,lag)
+ }
+ function intro(dir){
+  const page=$('paper');page.style.animation='none'
+  if(!ok())return
+  const x=dir*(light()?7:14)
+  for(const el of page.children){
+   if(el.hidden||el.tagName==='SCRIPT')continue
+   const body=el.id==='solution'||el.classList.contains('choiceSet')
+   lift(el,body?x:x*.7,body?28:0)
+  }
+ }
+ function answer(el){
+  if(!ok())return
+  const kids=[...el.children].filter(b=>!b.hidden).slice(0,light()?2:6)
+  for(let i=0;i<kids.length;i++)play(kids[i],[{opacity:.22,transform:'translateY(6px)'},{opacity:1,transform:'none'}],210,Math.min(i*28,95))
+ }
+ function wash(el,hidden){
+  const paper=$('paper')
+  for(const n of el._washes||[])n.remove()
+  el._washes=[]
+  if(!ok())return
+  const base=paper.getBoundingClientRect()
+  const rects=[...el.getClientRects()].filter(r=>r.width>1&&r.height>1)
+  for(const [j,r] of rects.entries()){
+   const w=document.createElement('span');w.className='folioWash';w.setAttribute('aria-hidden','true')
+   w.style.cssText='left:'+(r.left-base.left-paper.clientLeft)+'px;top:'+(r.top-base.top-paper.clientTop)+'px;width:'+r.width+'px;height:'+r.height+'px;transform-origin:right center'
+   el._washes.push(w);paper.append(w)
+   const frames=[{opacity:1,transform:'scaleX(1)'},{opacity:.93,offset:.64,transform:'scaleX(.44)'},{opacity:0,transform:'scaleX(0)'}]
+   if(hidden){frames.reverse();frames[1].offset=.36}
+   play(w,frames,hidden?145:235,j*30,ease,()=>w.remove())
+  }
+ }
+ function choice(el){
+  if(!ok()||!el)return
+  const icon=el.firstElementChild
+  icon.getAnimations().forEach(a=>a.cancel())
+  play(icon,[{transform:'scale(.80)'},{transform:'scale(1.06)',offset:.58},{transform:'none'}],200)
+  if(el.classList.contains('pick'))lift(el.lastElementChild,4)
+ }
+ function landing(btn){
+  const ring=document.createElement('span')
+  ring.className='folioRing';ring.setAttribute('aria-hidden','true');btn.append(ring)
+  play(ring,[{transform:'scale(.52)',opacity:0},{opacity:.94,offset:.22},{transform:'scale(1.65)',opacity:0}],440,0,ease,()=>ring.remove())
+  play(btn.querySelector('.gem'),[{transform:'scale(.82) rotate(-8deg)'},{transform:'scale(1.23) rotate(6deg)',offset:.42},{transform:'none'}],410)
+  play($('stats'),[{opacity:.64,transform:'translateY(3px)'},{opacity:1,transform:'none'}],245)
+ }
+ function flight(){
+  const btn=$('fx'),start=document.querySelector('#foot [data-mark=done] svg')||document.querySelector('#foot [data-mark=done]')
+  if(!ok()||!start)return
+  document.querySelectorAll('.folioFlight,.folioRing').forEach(el=>el.remove())
+  const from=start.getBoundingClientRect(),to=btn.getBoundingClientRect()
+  play(start,[{transform:'scale(.6)'},{transform:'scale(1.22)',offset:.48},{transform:'none'}],310)
+  if(!to.width)return
+  if(!from.width||light()||to.bottom>=from.top)return landing(btn)
+  const x0=from.left+from.width/2,y0=from.top+from.height/2,x1=to.left+to.width/2,y1=to.top+to.height/2
+  const flight=document.createElement('div');flight.className='folioFlight';flight.setAttribute('aria-hidden','true')
+  document.body.append(flight)
+  const dx=Math.min(116,innerWidth-x1-12),distance=y0-y1,life=Math.min(680,440+distance*.25)
+  const sparkle='<svg viewBox="0 0 32 32"><path d="M16 1Q18 14 31 16Q18 18 16 31Q14 18 1 16Q14 14 16 1" fill="#ffcd57" stroke="#bc751c" stroke-width="1"/><path d="M16 7Q17 15 24 16Q17 17 16 25Q15 17 8 16Q15 15 16 7" fill="#fffce0"/></svg>'
+  for(let j=0;j<10;j++){
+   const dot=document.createElement('i'),size=j?8-j*.67:27
+   dot.className='folioSpark'+(j?'':' head')
+   dot.style.width=dot.style.height=size+'px'
+   if(!j)dot.innerHTML=sparkle
+   flight.append(dot)
+   const frames=[]
+   for(let k=0;k<=36;k++){
+    const t=k/36,u=1-t,x=u*u*x0+2*u*t*(x1+dx)+t*t*x1,y=y0-distance*(.6*t+.4*t*t)
+    const scale=.42+.67*Math.sin(t*Math.PI)
+    frames.push({opacity:Math.min(1,t*10,u*12)*(1-j*.085),transform:'translate3d('+(x-size/2)+'px,'+(y-size/2)+'px,0) scale('+scale+') rotate('+(t*110)+'deg)'})
+   }
+   play(dot,frames,life-j*4,j*13,'linear',()=>{
+    if(!flight.isConnected)return
+    if(!j&&ok())landing(btn)
+    if(j===9)flight.remove()
+   })
+  }
+ }
+ function orbit(btn,i){
+  const gem=btn.firstElementChild
+  if(!gem||!ok())return
+  const big=btn===medal,last=i===5
+  const stops=light()?24:60
+  let strokes='',diamonds=''
+  for(let j=0;j<stops;j++){
+   const main=j%(stops/12)===0
+   strokes+='<path transform="rotate('+360*j/stops+')" d="M0 -94v'+(main?7:2.6)+'" opacity="'+(main?.85:.5)+'"/>'
+  }
+  for(let j=0;j<8;j++)diamonds+='<path transform="rotate('+45*j+')" d="M0 -100 2.35 -96 0 -92 -2.35 -96Z" fill="currentColor" opacity="'+(j%2?.5:1)+'"/>'
+  btn.insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="orbitDial" viewBox="-104 -104 208 208" fill="none"><g stroke="currentColor" stroke-width=".85"><circle r="96" opacity=".45"/><circle r="84" opacity=".3"/>'+strokes+'</g><g>'+diamonds+'</g></svg>')
+  const dial=btn.lastElementChild
+  play(dial,[{opacity:0,transform:'scale(.54) rotate(-35deg)'},{opacity:.96,offset:.68},{opacity:1,transform:'none'}],800)
+  play(dial.lastElementChild,[{transform:'rotate(-62deg)'},{transform:'rotate(0)'}],last?1930:1370,60)
+  play(gem,[{transform:'scale(.52) rotate(-10deg)',opacity:0},{offset:.36,transform:'scale(1.07) rotate(2deg)',opacity:1},{transform:'none',opacity:1}],710)
+  if(last)play(gem.querySelector('.crown'),[{transform:'translateY(-17px)',opacity:0},{offset:.68,transform:'translateY(1px)',opacity:1},{transform:'none'}],490,310)
+  if(!big||light())return
+  for(let j=0;j<(last?12:6);j++){
+   const orbiting=document.createElement('span')
+   const a=j*2.399,rad=btn.clientWidth*(.54+(j%3)*.08)
+   const x=Math.cos(a)*rad,y=Math.sin(a)*rad*.81
+   orbiting.className='folioFlare';orbiting.setAttribute('aria-hidden','true')
+   orbiting.style.cssText='position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px;background:#ffe9a6;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)'
+   btn.append(orbiting)
+   play(orbiting,[{opacity:0,transform:'translate('+x*.8+'px,'+y*.8+'px) scale(.14)'},{opacity:1,offset:.4,transform:'translate('+x+'px,'+y+'px) scale(1)'},{opacity:0,transform:'translate('+x*1.04+'px,'+y*1.04+'px) scale(.12)'}],660,230+j*78,ease,()=>orbiting.remove())
+  }
+ }
+ return {active,ok,play,clear,intro,answer,wash,choice,flight,orbit,lift}
+})()
+
 
 function init(){layoutPanel();motionState();font();manage();ensureVisible(true)}
 
@@ -3595,9 +3909,10 @@ $('phonePrint').addEventListener('click',preparePrint)
    next.focus({preventScroll:true})
    card.getAnimations?.().forEach(a=>a.cancel())
    const delta=previous.top-card.getBoundingClientRect().top
-   if(Math.abs(delta)>1)animate(card,[{transform:'translateY('+delta+'px)'},{transform:'none'}],285)
+   if(Math.abs(delta)>1&&(!folio.active()||Math.abs(delta)<60&&innerHeight>520&&card.getBoundingClientRect().bottom+delta<=innerHeight))animate(card,[{transform:'translateY('+delta+'px)'},{transform:'none'}],285)
   }
-  animate($('tourWords'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],240)
+  if(folio.active())folio.lift($('tourWords'),9)
+  else animate($('tourWords'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],240)
  }
  function begin(manual){
   replay=manual
