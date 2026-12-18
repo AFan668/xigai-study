@@ -1462,7 +1462,21 @@ article{border:1px solid var(--paper)}
  #answer .point .num{margin-right:.58em}
 }
 </style>
-<style id="folioStyle">.aboutLine .starInvite{display:block;text-wrap:balance}
+<style id="folioStyle">
+#resetStudy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:9px;color:var(--sub);font-size:14px}
+#resetStudy svg{width:16px;height:16px}
+#resetStudy:hover,#resetStudy:focus-visible{color:var(--brand);background:var(--shade)}
+#achievement.previewing #resetStudy{visibility:hidden}
+#resetDialog{width:min(366px,92vw);padding:24px;text-align:left}
+#resetDialog h2{margin:0;color:var(--ink);font-size:21px;line-height:1.45}
+#resetDialog p{line-height:1.65;font-size:15px;margin:12px 0}
+#resetDialog .resetKeep{color:var(--sub);font-size:14px}
+#resetDialog .resetActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+#resetDialog button{min-height:44px;background:var(--shade);color:var(--ink);font-weight:600}
+#resetDialog #confirmReset{background:#a33123;color:#fff}
+#resetError{color:var(--brand)}
+@media(max-height:520px){#resetStudy{margin:2px auto 0;min-height:38px}}
+.aboutLine .starInvite{display:block;text-wrap:balance}
 @media(max-height:510px) and (min-width:540px){
  #tour[data-step="4"] #tourCard{width:min(630px,100%)}
  #tour[data-step="4"] #tourTitle{margin-top:0}
@@ -2014,6 +2028,14 @@ body.focusStudy #pos{display:inline-block;white-space:nowrap}
  <div class="paneHead"><strong>掌握进度</strong><button id="soundSwitch" type="button" aria-label="升级音效"></button><button id="motionSwitch" onclick="toggleMotion()"></button><button class="paneClose" onclick="$('achievement').close()" aria-label="关闭进度">×</button></div>
  <div id="heroStar"></div><h2 id="starName"></h2><div id="starInfo" aria-live="polite"></div>
  <div id="levels" role="group" aria-label="选择星级预览"></div><div id="rankActions"><button id="playRanks"></button><button id="lastRank"></button></div>
+ <button type="button" id="resetStudy" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 1.8 6"/></svg>重置刷题记录</button>
+</dialog>
+<dialog id="resetDialog" class="newPane" aria-labelledby="resetTitle" aria-describedby="resetCopy resetKeep">
+ <h2 id="resetTitle">重置本地刷题记录？</h2>
+ <p id="resetCopy">将清除当前浏览器中本版本的掌握标记、星级、自测答案、草稿和自评。重置后无法撤销。</p>
+ <p id="resetKeep" class="resetKeep">笔记、附件和个人设置会保留。</p>
+ <p id="resetError" role="alert" hidden>无法保存重置结果，记录未清除。请检查浏览器的存储权限。</p>
+ <div class="resetActions"><button id="cancelReset" type="button" autofocus>取消</button><button id="confirmReset" type="button">确认重置</button></div>
 </dialog>
 <dialog id="book" aria-label="教材补划版">
  <div class="bookbar">
@@ -2086,6 +2108,13 @@ function attemptValue(v){
 }
 function acceptProgress(d){
  if(!d)return false
+ // 其他标签页已重置时，旧草稿和撤销操作都不能再写回。
+ if(d.resetId&&d.resetId!==S.resetId){
+  hideMessage();folio.clear()
+  Object.assign(S,{resetId:d.resetId,done:d.done,star:d.star,quiz:{},practice:d.practice})
+  painted=''
+  return true
+ }
  let changed=false
  for(let i=1;i<=55;i++){
   const prev=statusIn(baseline,i),incoming=statusIn(d,i)
@@ -2271,7 +2300,26 @@ function move(delta){
   else {hideMessage();filter()}
  }
 }
-function hideMessage(){dismissWin();memory=null;clearTimeout(alarm);$('message').hidden=true;if($('message').closest('header,#compactDock'))$('foot').before($('message'))}
+let nextTimer
+function hideMessage(){memory=null;clearTimeout(nextTimer);dismissWin();clearTimeout(alarm);$('message').hidden=true;if($('message').closest('header,#compactDock'))$('foot').before($('message'))}
+// 收星结束后按当前列表找下一道未掌握的题。手动导航或撤销优先。
+function scheduleNext(ms){
+ clearTimeout(nextTimer)
+ const m=memory
+ if(m?.type!=='done')return
+ nextTimer=setTimeout(()=>{
+  if(memory!==m||document.hidden||document.querySelector('dialog[open]')||isQuiz()||cur()!==m.i||progressOf(m.i)!=='done')return
+  const at=ids.indexOf(m.i)
+  if(at<0)return
+  const next=ids.slice(at+1).concat(ids.slice(0,at)).find(i=>inScope(i)&&progressOf(i)!=='done')
+  if(!next&&inScope(m.i))return
+  const msg=$('message')
+  msg.firstChild.textContent=innerWidth<370?'上题已掌握':'考点 '+num(m.i)+' 已掌握'
+  placeMessage(msg)
+  ids=ids.filter(inScope)
+  select(next,false)
+ },ms)
+}
 function rollback(){
  folio.clear()
  syncProgress()
@@ -2283,6 +2331,11 @@ function rollback(){
  S.id=m.i;keepAt=m.top
  filter(true);keepAt=null
  reader.scrollTop=m.read;drawer(false)
+}
+function placeMessage(msg){
+ if(folio.active()&&$('fx').offsetWidth&&document.querySelector('header').offsetWidth)document.querySelector('header>.row').append(msg)
+ else if(folio.active()&&$('compactDock')?.offsetWidth)$('compactDock').prepend(msg)
+ else $('foot').before(msg)
 }
 function toggle(type){
  if(!ids.length||isQuiz()||!['star','done'].includes(type))return
@@ -2306,12 +2359,13 @@ function toggle(type){
   msg.firstChild.textContent=type==='fresh'?'已取消标记':type==='done'?'已掌握':'没掌握'
   msg.setAttribute('aria-label','考点 '+num(i)+' '+msg.firstChild.textContent)
  }
- if(folio.active()&&newRank===oldRank&&$('fx').offsetWidth&&document.querySelector('header').offsetWidth)document.querySelector('header>.row').append(msg)
- else if(folio.active()&&newRank===oldRank&&$('compactDock')?.offsetWidth)$('compactDock').prepend(msg)
- else $('foot').before(msg)
+ placeMessage(msg)
  msg.hidden=false;clearTimeout(alarm);alarm=setTimeout(hideMessage,newRank>oldRank?6500:4500)
  if(newRank>oldRank)celebrate(newRank,S.done.length)
- else if(type!=='fresh')signal(type)
+ else if(type!=='fresh'){
+  signal(type)
+  if(type==='done')scheduleNext(quiet()?280:780)
+ }
  else dismissWin()
 }
 function bottom(){
@@ -2339,12 +2393,13 @@ function bottom(){
 }
 function empty(){
  const filtered=S.filter||$('search').value.trim()
- const [head,desc]=filtered?['当前范围没有匹配的题目','清除筛选，或在全部考点里查找。']:S.scope==='done'?['还没标记掌握的题','背熟后点“掌握了”，就会从待背移到这里。']:S.scope==='star'?['目前没有标记没掌握的题','标为“没掌握”的题会在待背中加上星标。']:['55 个考点都掌握了','可以做一轮自测，检验一下。']
+ const completed=memory?.type==='done'&&memory.i===cur()&&!isQuiz()
+ const [head,desc]=completed&&S.done.length===55?['55 个考点都掌握了','可以做一轮自测，检验一下。']:completed?['这组考点已掌握','可以继续复习其他考点。']:filtered?['当前范围没有匹配的题目','清除筛选，或在全部考点里查找。']:S.scope==='done'?['还没标记掌握的题','背熟后点“掌握了”，就会从待背移到这里。']:S.scope==='star'?['目前没有标记没掌握的题','标为“没掌握”的题会在待背中加上星标。']:['55 个考点都掌握了','可以做一轮自测，检验一下。']
  $('paper').innerHTML='<div class="finished"><h1>'+head+'</h1><p>'+desc+'</p><button class="primary" id="resume"></button><button class="light" onclick="chooseScope(this.dataset.scope);drawer(false)" data-scope="all">查看全部</button></div>'
  $('foot').innerHTML=''
- let btn=$('resume'),k=filtered?'filter':S.done.length<55?'fresh':'quiz'
+ let btn=$('resume'),k=S.done.length===55&&completed?'quiz':filtered?'filter':S.done.length<55?'fresh':'quiz'
  btn.textContent=({filter:'清除筛选',fresh:'继续背题',quiz:'开始自测'})[k]
- btn.onclick=()=>{drawer(false);if(k=='filter')manage(S.tab,true);else if(k==='quiz')manage(3,true);else chooseScope(k)}
+ btn.onclick=()=>{drawer(false);if(k=='filter'){if(completed)S.scope='fresh';manage(S.tab,true)}else if(k==='quiz')manage(3,true);else chooseScope(k)}
 }
 function openExam(){$('exam').showModal()}
 function revealAll(){reveal=true;showSolution()}
@@ -3576,6 +3631,7 @@ function dismissWin(){
  medal.replaceChildren()
  $('foot').before($('message'))
  rankAudio.stop()
+ scheduleNext(100)
 }
 function celebrate(i,n){
  if(document.hidden)return
@@ -3610,7 +3666,7 @@ function renderRank(){
  if(n===prev)return
  dismissWin()
  previousCount=n;btn.innerHTML=jewel(i)
- btn.title=ranks[i][1]+' · 已掌握 '+n+' / 55';btn.setAttribute('aria-label',btn.title+'，查看掌握进度、音效与动效设置')
+ btn.title=ranks[i][1]+' · 已掌握 '+n+' / 55';btn.setAttribute('aria-label',btn.title+'，查看掌握进度、重置刷题记录、设置音效和动效')
  if(syncView||!(n>prev)||quiet()||!btn.offsetWidth)return
  if(!folio.active()&&i===rankOf(prev))burstRank(btn,i,false)
 }
@@ -3714,6 +3770,31 @@ $('lastRank').onclick=()=>drawRank(showing<0?5:-1)
 achievement.addEventListener('close',()=>{stopReel();$('heroStar').replaceChildren()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stopReel();rankControls()}})
 $('fx').onclick=()=>{drawRank();achievement.showModal()}
+const resetDialog=$('resetDialog')
+$('resetStudy').onclick=()=>{
+ $('resetError').hidden=true
+ resetDialog.showModal()
+}
+$('cancelReset').onclick=()=>resetDialog.close()
+$('confirmReset').onclick=()=>{
+ // 只替换本版本的进度，不触碰笔记、附件、主题及其他站点数据。
+ const fresh={...S,resetId:Date.now()+'-'+Math.random(),done:[],star:[],practice:{},quiz:{},
+  scope:'fresh',filter:'',id:S.tab===1?1:order[0],qid:1}
+ try{
+  const latest=getProgress()
+  if(latest)for(const k of ['font','quiet','fold','mode'])if(k in latest)fresh[k]=latest[k]
+  localStorage.setItem(progressKey,JSON.stringify(fresh))
+ }catch{
+  $('resetError').hidden=false
+  return
+ }
+ resetDialog.close();achievement.close()
+ hideMessage();folio.clear();stopReel()
+ Object.assign(S,fresh);baseline=cloneState(S)
+ painted='';key='';keepAt=null
+ manage(S.tab,true);drawer(false)
+}
+
 
 const folio=(()=>{
  const root=document.documentElement, ease='cubic-bezier(.28,.11,.32,1)'
