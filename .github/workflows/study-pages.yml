@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/study-pages.yml']
+    paths: ['.github/workflows/study-pages.yml', 'web/**']
 
 permissions: {}
 concurrency: study-pages
@@ -12,15 +12,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    permissions:
+      contents: read
     steps:
-      - name: Fetch and verify the published mobile edition
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble and verify the mobile edition
         shell: bash
         run: |
           set -euo pipefail
           mkdir site
           cat > manifest.sha256 <<'SUMS'
-          5dd8f4e2a4e2435aa06f3df55bb9b5d53311489bd2fbb134b0535ae77eff9ff8  index.html
-          670040265903059d76598c0df5da5448e63861ff219b1ab97b3044d8c4852f42  handout.pdf
+          68b208c54e6d3dc806813dd85a859ff495033ec54ca0abbbb9b6bb037fa59808  index.html
+          bf8da694a3ba06c082198954b2eb23de6d282169a2926a85c6fbea5d60e063d5  handout.pdf
           0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  pdfjs-LICENSE.txt
           0d29c4871eff0b72f3896825f2673ddf7dfbccf815a7095a5d14f5aa68fab0e5  reader.mjs
           0b91da1827bf7b9ad57d3cb67f27c12de939238934c0c66d58ea4483972abb74  text-0.bin
@@ -31,12 +36,11 @@ jobs:
           SUMS
           base='https://xigai-study-afan668.stormy-bead-3839.chatgpt.site'
           while read -r digest name; do
-            part="$name"
-            if [[ "$name" == index.html ]]; then part=''; fi
-            curl --fail --silent --show-error --retry 3 --max-time 60 "$base/$part" -o "site/$name"
+            case "$name" in
+              index.html|handout.pdf) cp "web/$name" "site/$name" ;;
+              *) curl --fail --silent --show-error --retry 3 --max-time 60 "$base/$name" -o "site/$name" ;;
+            esac
           done < manifest.sha256
-          # Remove any hosting-provider scripts appended after the original HTML.
-          truncate -s 391381 site/index.html
           (cd site && sha256sum -c ../manifest.sha256)
       - uses: actions/upload-pages-artifact@v3
         with:
