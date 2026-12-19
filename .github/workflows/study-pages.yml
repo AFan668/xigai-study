@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
           mkdir site
           cat > manifest.sha256 <<'SUMS'
-          4bc78aecdcf45fb33e347514c2ac62d000fabd5a7ba37ac5b2bc657c82bd21a7  index.html
+          9d45d2990c3396233e582a433d180670ecfb80da788a1b1b9650bfb1d58bd236  index.html
           1b29f8d00a659b4e7ebb1b2aa24fa85de4308c15dce454f608d58a74117e1295  handout.pdf
           0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  pdfjs-LICENSE.txt
           522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42  reader.mjs
